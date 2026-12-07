@@ -427,6 +427,40 @@
     let currentReportContext = null;
     let animTimer = null;
 
+    // Helper visual para clima NFL con iconos dinámicos
+    function formatNflWeatherVisual(w) {
+      if (!w) return { icon: "🏟️", label: "Exterior", badge: "🏟️ Exterior", full: "🏟️ Exterior" };
+      const roof = w.roof || "Outdoor";
+      const condRaw = (w.condition || "").trim();
+      const condLow = condRaw.toLowerCase();
+      const temp = w.temp_c !== undefined ? `${w.temp_c}°C` : "";
+      const wind = w.wind_kmh !== undefined ? `${w.wind_kmh} km/h` : "";
+
+      if (roof === "Dome" || roof === "Retractable" || condLow.includes("domo")) {
+        return {
+          icon: "🏟️",
+          label: "Domo Cerrado",
+          badge: `🏟️ Domo · 🌡️ ${temp || "21°C"}`,
+          full: `🏟️ Estadio Techado (${roof}) · 🌡️ ${temp || "21°C"} · 💨 Sin viento`,
+        };
+      }
+
+      let icon = "☀️";
+      if (condLow.includes("snow") || condLow.includes("nieve") || condLow.includes("blizzard")) icon = "❄️";
+      else if (condLow.includes("thunder") || condLow.includes("tormenta")) icon = "⛈️";
+      else if (condLow.includes("rain") || condLow.includes("lluvia") || condLow.includes("shower") || condLow.includes("drizzle")) icon = "🌧️";
+      else if (condLow.includes("cloud") || condLow.includes("nublado") || condLow.includes("overcast")) icon = "☁️";
+      else if (condLow.includes("wind") || (w.wind_kmh || 0) >= 24) icon = "💨";
+
+      const label = condRaw || "Despejado";
+      return {
+        icon,
+        label,
+        badge: `${icon} ${label} · 🌡️ ${temp} · 💨 ${wind}`,
+        full: `${icon} ${label} (${roof}) · 🌡️ ${temp} · 💨 Viento ${wind}`,
+      };
+    }
+
     (async function prewarmEngines() {
       try {
         fetch(`${API_BASE}/`).catch(() => {});
@@ -653,7 +687,7 @@
         document.getElementById("ws-mascot-img").src = "mascota-nfl.png";
         document.getElementById("ws-league-badge").textContent = "NFL";
         document.getElementById("ws-title").textContent = "BLITZ-IA FÚTBOL AMERICANO";
-        document.getElementById("loading-text").textContent = "Sincronizando NFL 2025-26 + 2026-27, EPA/Play, QB Rating, Momios en Vivo y Monte Carlo 25,000 Sims...";
+        document.getElementById("loading-text").textContent = "Sincronizando NFL 2025-26 + 2026-27, EPA/Play, QB Rating, Clima en Vivo y Monte Carlo 25,000 Sims...";
         document.getElementById("sim-spread-section-title").textContent = "2. POINT SPREAD (HÁNDICAP DE PUNTOS)";
         document.getElementById("sim-total-section-title").textContent = "3. TOTAL DE PUNTOS (OVER / UNDER) Y AJUSTE QB";
         document.getElementById("sim-adj-home-lbl").textContent = "Ajuste QB Local (pts)";
@@ -853,12 +887,16 @@
       rankList.innerHTML = games.map(g => {
         const tag = activeSport === "nfl" ? `S${g.week}` : (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : formatDayCompact(g.kickoff));
         const oddsBadge = g.best_pick.odds ? `<span class="mono text-[10px] text-slate-300">@${Number(g.best_pick.odds).toFixed(2)}</span>` : "";
+        const wBadge = (activeSport === "nfl" && g.simulation?.weather)
+          ? `<span class="mono text-[10px] text-sky-300 ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
+          : "";
         return `
           <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#131d31] hover:bg-[#18253e] border border-white/5 hover:border-neon px-4 py-3 flex items-center justify-between gap-3 transition">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
                 <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
+                ${wBadge}
               </div>
               <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
             </div>
@@ -874,12 +912,19 @@
         const bp = g.best_pick;
         const isNhl = activeSport === "nhl";
         const isNba = activeSport === "nba";
+        const isNfl = activeSport === "nfl";
         const tag = isNhl ? "NHL" : (isNba ? (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : "NBA") : `S${g.week}`);
         const projStr = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals} goles` : `${s.proj_home_score}-${s.proj_away_score} pts`;
         const lineStr = isNhl
           ? `<span>Puck Line: <strong class="text-white">${g.home_team} ${s.market_puckline > 0 ? '+' + s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`
           : `<span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+' + s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`;
         const oddsTag = bp.odds ? `<span class="mono text-[11px] text-slate-300 ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
+
+        const nflWeatherBar = (isNfl && s.weather)
+          ? `<div class="mono rounded-lg bg-sky-500/10 border border-sky-400/25 px-3 py-1.5 text-[10px] font-bold text-sky-200 mb-2.5 flex items-center justify-between">
+               <span>${formatNflWeatherVisual(s.weather).badge}</span>
+             </div>`
+          : "";
 
         return `
           <div class="lmp-card rounded-2xl p-4 flex flex-col justify-between">
@@ -898,10 +943,11 @@
                   <img src="${g.away_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                 </div>
               </div>
-              <div class="mono flex items-center justify-between text-[11px] text-slate-300 mb-2.5">
+              <div class="mono flex items-center justify-between text-[11px] text-slate-300 mb-2">
                 <span>${formatDayCompact(g.kickoff)} · ${formatCDMX(g.kickoff)}</span>
                 <span>Proy <strong class="text-white">${projStr}</strong></span>
               </div>
+              ${nflWeatherBar}
               <div class="mono rounded-lg bg-[#0b1220] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px] text-slate-200 mb-3">${lineStr}</div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
                 <div class="mono flex items-center justify-between text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">
@@ -1045,6 +1091,9 @@
       const res = await fetch(url);
       const json = await res.json();
       const sim = json.simulation;
+      if (schedSim.weather && !customOdds) {
+        sim.weather = schedSim.weather;
+      }
       const oddsSource = customOdds ? "Cuotas Personalizadas / Mercado" : (schedSim.odds_source || "Mercado");
 
       let markets = [];
@@ -1189,7 +1238,7 @@
           `▸ Eficiencia EPA/Play · ${home} (${hObj.off_epa}) vs ${away} (${aObj.off_epa})`,
           `▸ Rendimiento QB · ${hObj.qb_name} vs ${aObj.qb_name}`,
           `▸ Elo Dinámico · ${hObj.elo} vs ${aObj.elo}`,
-          `▸ Ejecutando 25,000 simulaciones Monte Carlo + Números Clave (3 y 7)...`,
+          `▸ Ejecutando 25,000 simulaciones Monte Carlo + Clima en Vivo + Números Clave (3 y 7)...`,
         ];
       }
 
@@ -1260,10 +1309,14 @@
           <div class="text-slate-200"><strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
           <div class="text-neon"><strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>`;
       } else {
+        const wInfo = formatNflWeatherVisual(sim.weather);
         document.getElementById("rep-context-box").innerHTML = `
           <div class="text-slate-200"><strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj} (-${sim.home_injury_pts} pts)</span></div>
           <div class="text-slate-200"><strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj} (-${sim.away_injury_pts} pts)</span></div>
-          <div class="text-amber-400"><strong>Clima Estadio:</strong> ${sim.weather.roof} · ${sim.weather.temp_c}°C · Viento ${sim.weather.wind_kmh} km/h</div>`;
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="font-extrabold text-sky-400">Clima Estadio:</span>
+            <span class="mono rounded-lg bg-sky-500/15 border border-sky-400/35 px-2.5 py-1 text-[11px] font-bold text-sky-200">${wInfo.full}</span>
+          </div>`;
       }
 
       let bestEvMarket = null;
