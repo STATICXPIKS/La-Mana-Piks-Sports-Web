@@ -46,6 +46,11 @@
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, #0a1816 75%); }
     .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.14) 0%, #1a110a 75%); }
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px #22c55e, 0 0 18px #22c55e; }
+      50% { opacity: 0.3; transform: scale(0.82); box-shadow: 0 0 2px #22c55e; }
+    }
+    .live-dot-blink { animation: liveBlink 1.35s infinite ease-in-out; }
   </style>
 </head>
 <body class="theme-nfl min-h-screen antialiased">
@@ -473,6 +478,9 @@
         if (dNhl?.ready) sportData.nhl = dNhl;
         if (dNfl?.ready) sportData.nfl = dNfl;
         if (dNba?.ready) sportData.nba = dNba;
+        if (!document.getElementById("hub-screen").classList.contains("hidden")) {
+          renderCarouselCard();
+        }
       } catch (e) {}
     })();
 
@@ -571,12 +579,33 @@
     };
 
     const SPORT_CARDS = [
-      { id: "nba", league: "NBA BALONCESTO", title: "DUNK-IA", desc: "Pace, ORtg/DRtg, Bajas, NBA Cup y Spreads.", mascot: "mascota-nba.png", fallbackEmoji: "🏀", cta: "ENTRAR A LA DUELA", active: true, simsLabel: "25,000", teamsCount: "30", ambientBg: "radial-gradient(circle at 50% 45%, rgba(255, 109, 0, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(44, 25, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-orange-400/70 shadow-[0_0_45px_rgba(255,109,0,0.28)]", badgeStyle: "border-orange-400/50 bg-orange-500/15 text-orange-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(255,109,0,0.65)]", statBox: "bg-orange-500/15 border-orange-400/40 text-orange-300", btnStyle: "bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-[0_0_26px_rgba(255,109,0,0.55)] hover:brightness-110", dotColor: "bg-orange-400 shadow-[0_0_10px_#ff6d00]", iaTextClass: "text-orange-400", modelTag: "ORtg+LGB" },
-      { id: "nhl", league: "NHL HOCKEY", title: "FROST-IA", desc: "xG, Porteros SV%, PP/PK y Totales.", mascot: "mascota-nhl.png", fallbackEmoji: "🏒", cta: "ENTRAR AL HIELO", active: true, simsLabel: "25,000", teamsCount: "32", ambientBg: "radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(16, 40, 34, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.28)]", badgeStyle: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(16,185,129,0.65)]", statBox: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300", btnStyle: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_26px_rgba(16,185,129,0.55)] hover:brightness-110", dotColor: "bg-emerald-400 shadow-[0_0_10px_#10b981]", iaTextClass: "text-emerald-400", modelTag: "xG+LGB" },
-      { id: "nfl", league: "NFL FÚTBOL AMERICANO", title: "BLITZ-IA", desc: "EPA/Play, QB-Adj, Clima y Spreads.", mascot: "mascota-nfl.png", fallbackEmoji: "🏈", cta: "ENTRAR AL EMPARRILLADO", active: true, simsLabel: "25,000", teamsCount: "32", ambientBg: "radial-gradient(circle at 50% 45%, rgba(41, 182, 246, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(14, 33, 52, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-sky-400/70 shadow-[0_0_45px_rgba(41,182,246,0.28)]", badgeStyle: "border-sky-400/50 bg-sky-500/15 text-sky-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(41,182,246,0.65)]", statBox: "bg-sky-500/15 border-sky-400/40 text-sky-300", btnStyle: "bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_26px_rgba(41,182,246,0.55)] hover:brightness-110", dotColor: "bg-sky-400 shadow-[0_0_10px_#29b6f6]", iaTextClass: "text-sky-400", modelTag: "EPA+LGB" },
-      { id: "mlb", league: "MLB BÉISBOL", title: "SLUGGER-IA", desc: "xERA, Platoon Splits, NRFI y Ponches.", mascot: "mascota-mlb.png", fallbackEmoji: "⚾", cta: "PRÓXIMAMENTE", active: false, simsLabel: "25,000", teamsCount: "30", ambientBg: "radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.18) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(42, 37, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-yellow-400/70 shadow-[0_0_45px_rgba(250,204,21,0.26)]", badgeStyle: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200", mascotGlow: "drop-shadow-[0_0_24px_rgba(250,204,21,0.65)]", statBox: "bg-yellow-400/15 border-yellow-400/40 text-yellow-200", btnStyle: "bg-gradient-to-r from-yellow-400/45 to-amber-300/45 text-yellow-100 cursor-not-allowed", dotColor: "bg-yellow-400 shadow-[0_0_10px_#facc15]", iaTextClass: "text-yellow-300", modelTag: "xERA+LGB" },
+      { id: "nba", league: "NBA BALONCESTO", title: "DUNK-IA", desc: "Pace, ORtg/DRtg, Bajas, NBA Cup y Spreads.", mascot: "mascota-nba.png", fallbackEmoji: "🏀", cta: "ENTRAR A LA DUELA", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(255, 109, 0, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(44, 25, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-orange-400/70 shadow-[0_0_45px_rgba(255,109,0,0.28)]", badgeStyle: "border-orange-400/50 bg-orange-500/15 text-orange-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(255,109,0,0.65)]", effTextClass: "text-orange-400", btnStyle: "bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-[0_0_26px_rgba(255,109,0,0.55)] hover:brightness-110", dotColor: "bg-orange-400 shadow-[0_0_10px_#ff6d00]", iaTextClass: "text-orange-400" },
+      { id: "nhl", league: "NHL HOCKEY", title: "FROST-IA", desc: "xG, Porteros SV%, PP/PK y Totales.", mascot: "mascota-nhl.png", fallbackEmoji: "🏒", cta: "ENTRAR AL HIELO", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(16, 40, 34, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.28)]", badgeStyle: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(16,185,129,0.65)]", effTextClass: "text-emerald-400", btnStyle: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_26px_rgba(16,185,129,0.55)] hover:brightness-110", dotColor: "bg-emerald-400 shadow-[0_0_10px_#10b981]", iaTextClass: "text-emerald-400" },
+      { id: "nfl", league: "NFL FÚTBOL AMERICANO", title: "BLITZ-IA", desc: "EPA/Play, QB-Adj, Clima y Spreads.", mascot: "mascota-nfl.png", fallbackEmoji: "🏈", cta: "ENTRAR AL EMPARRILLADO", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(41, 182, 246, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(14, 33, 52, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-sky-400/70 shadow-[0_0_45px_rgba(41,182,246,0.28)]", badgeStyle: "border-sky-400/50 bg-sky-500/15 text-sky-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(41,182,246,0.65)]", effTextClass: "text-sky-400", btnStyle: "bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_26px_rgba(41,182,246,0.55)] hover:brightness-110", dotColor: "bg-sky-400 shadow-[0_0_10px_#29b6f6]", iaTextClass: "text-sky-400" },
+      { id: "mlb", league: "MLB BÉISBOL", title: "SLUGGER-IA", desc: "xERA, Platoon Splits, NRFI y Ponches.", mascot: "mascota-mlb.png", fallbackEmoji: "⚾", cta: "PRÓXIMAMENTE", active: false, ambientBg: "radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.18) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(42, 37, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-yellow-400/70 shadow-[0_0_45px_rgba(250,204,21,0.26)]", badgeStyle: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200", mascotGlow: "drop-shadow-[0_0_24px_rgba(250,204,21,0.65)]", effTextClass: "text-yellow-300", btnStyle: "bg-gradient-to-r from-yellow-400/45 to-amber-300/45 text-yellow-100 cursor-not-allowed", dotColor: "bg-yellow-400 shadow-[0_0_10px_#facc15]", iaTextClass: "text-yellow-300" },
     ];
     let carouselIndex = 0;
+
+    function getSportRecordStats(sportId) {
+      const data = sportData[sportId];
+      if (!data) return { loaded: false, eff: "--", total: "--", wins: "--", losses: "--" };
+      const blocks = (sportId === "nfl") ? (data.audit_weeks || []) : (data.audit_days || []);
+      const seen = new Set();
+      let wins = 0, losses = 0, total = 0;
+      blocks.forEach(b => {
+        (b.games || []).forEach(g => {
+          const gid = g.game_id || `${g.home_team}_${g.away_team}_${g.date_str || ""}`;
+          if (seen.has(gid)) return;
+          seen.add(gid);
+          total++;
+          if (g.audit_status === "WIN") wins++;
+          else if (g.audit_status === "LOSS") losses++;
+        });
+      });
+      const decided = wins + losses;
+      const eff = decided > 0 ? `${Math.round((wins / decided) * 100)}%` : "0%";
+      return { loaded: true, eff, total, wins, losses };
+    }
 
     function openHub() {
       document.getElementById("lock-screen").classList.add("hidden");
@@ -604,8 +633,20 @@
     function renderCarouselCard() {
       const c = SPORT_CARDS[carouselIndex];
       const wm = LEAGUE_WATERMARKS[c.id];
+      const stats = c.active ? getSportRecordStats(c.id) : { loaded: true, eff: "--", total: "0", wins: "0", losses: "0" };
       document.getElementById("hub-ia-accent").className = `${c.iaTextClass} transition-colors duration-300`;
       document.getElementById("hub-ambient-glow").style.background = c.ambientBg;
+
+      const livePillHtml = c.active
+        ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3 py-1 mono text-[10px] sm:text-[11px] font-black tracking-wider text-emerald-300 uppercase backdrop-blur-sm">
+             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 live-dot-blink"></span>
+             EN VIVO
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3 py-1 mono text-[10px] sm:text-[11px] font-extrabold tracking-wider text-yellow-200 uppercase backdrop-blur-sm">
+             <span class="h-2 w-2 rounded-full bg-yellow-300"></span>
+             PRONTO
+           </span>`;
+
       touchZone.innerHTML = `
         <div style="background: ${c.cardBg}" class="relative overflow-hidden rounded-3xl border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -613,29 +654,32 @@
           </div>
           <div class="relative z-10 text-center">
             <span class="inline-block rounded-full border ${c.badgeStyle} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase backdrop-blur-sm">${c.league}</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2.5 drop-shadow">${c.title}</h2>
+            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
+              <h2 class="text-3xl sm:text-4xl font-black text-white drop-shadow">${c.title}</h2>
+              ${livePillHtml}
+            </div>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">${c.desc}</p>
           </div>
           <div class="relative z-10 my-6 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
             <div class="h-52 sm:h-60 flex items-center justify-center">
               <img src="${c.mascot}" alt="${c.title}" class="h-full w-full object-contain ${c.mascotGlow} transition-transform duration-300 hover:scale-105" onerror="this.outerHTML='<div class=\'text-7xl\'>${c.fallbackEmoji}</div>'">
             </div>
-            <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
-                <div class="mono text-[10px] text-slate-400">MOTOR</div>
-                <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">${c.modelTag}</div>
+            <div class="rounded-2xl bg-[#090f1d]/75 border border-white/10 p-2.5 grid grid-cols-2 gap-2.5 text-center backdrop-blur-md">
+              <div class="rounded-2xl bg-[#11192c]/95 border border-white/10 p-3">
+                <div class="mono text-[10px] font-bold text-slate-300 tracking-wider">EFECT.</div>
+                <div class="mono text-xl sm:text-2xl font-black ${c.effTextClass} mt-1">${stats.eff}</div>
               </div>
-              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
-                <div class="mono text-[10px] text-slate-400">MONTE CARLO</div>
-                <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">${c.simsLabel}</div>
+              <div class="rounded-2xl bg-[#11192c]/95 border border-white/10 p-3">
+                <div class="mono text-[10px] font-bold text-slate-300 tracking-wider">JUEGOS</div>
+                <div class="mono text-xl sm:text-2xl font-black text-white mt-1">${stats.total}</div>
               </div>
-              <div class="rounded-2xl backdrop-blur-md border ${c.statBox} p-3.5">
-                <div class="mono text-[10px] opacity-85">EQUIPOS</div>
-                <div class="mono text-sm sm:text-base font-black mt-0.5">${c.teamsCount}</div>
+              <div class="rounded-2xl bg-emerald-950/55 border border-emerald-400/35 p-3">
+                <div class="mono text-[10px] font-extrabold text-emerald-400 tracking-wider flex items-center justify-center gap-1">WIN <span>✅</span></div>
+                <div class="mono text-xl sm:text-2xl font-black text-emerald-300 mt-1">${stats.wins}</div>
               </div>
-              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
-                <div class="mono text-[10px] text-slate-400">ESTADO</div>
-                <div class="mono text-xs sm:text-sm font-black mt-0.5 ${c.active ? 'text-white' : 'text-slate-400'}">${c.active ? 'EN VIVO' : 'PRONTO'}</div>
+              <div class="rounded-2xl bg-rose-950/55 border border-rose-400/35 p-3">
+                <div class="mono text-[10px] font-extrabold text-rose-400 tracking-wider flex items-center justify-center gap-1">LOSS <span>❌</span></div>
+                <div class="mono text-xl sm:text-2xl font-black text-rose-300 mt-1">${stats.losses}</div>
               </div>
             </div>
           </div>
