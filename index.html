@@ -381,7 +381,6 @@
       </section>
     </main>
   </div>
-
   <!-- ==================== MODAL 1: CANCHA / PISTA ANIMADA ==================== -->
   <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#060a14]/90 backdrop-blur-md p-4">
     <div class="lmp-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative">
@@ -981,7 +980,6 @@
       if (selectedFilter !== "ALL") games = games.filter(g => formatDayCompact(g.kickoff) === selectedFilter);
       games.sort((a, b) => (b.best_pick?.prob || 0) - (a.best_pick?.prob || 0));
 
-      // Tabla 1: Solo picks de Alta Confianza (prob >= 60%)
       const highConfGames = games.filter(g => (g.best_pick?.prob || 0) >= 60.0);
       const highConfList = document.getElementById("high-conf-list");
       const highConfCounter = document.getElementById("high-conf-counter");
@@ -999,7 +997,6 @@
           : `<div class="rounded-xl bg-[#0d1526] border border-white/10 px-4 py-3 text-xs text-slate-300">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 60%). Despliega la cartelera completa abajo.</div>`;
       }
 
-      // Tabla 2: Ranking General (todos los partidos del día/jornada)
       const rankList = document.getElementById("ranking-list");
       const grid = document.getElementById("games-grid");
 
@@ -1682,4 +1679,17 @@
         body.innerHTML = teams.map((t, idx) => `
           <tr class="hover:bg-white/[0.04] transition">
             <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200
+            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-200">${t.qb_name}</td>
+            <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+          </tr>`).join("");
+      }
+    }
+  </script>
+</body>
+</html>
