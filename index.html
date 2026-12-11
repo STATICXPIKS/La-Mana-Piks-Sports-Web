@@ -23,6 +23,7 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .lmp-panel { background: linear-gradient(160deg, rgba(17, 25, 40, 0.92), rgba(11, 17, 30, 0.96)); backdrop-filter: blur(12px); border: 1px solid rgba(var(--accent-rgb), 0.38); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(var(--accent-rgb), 0.09); }
+    .elite-panel { background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(12, 19, 34, 0.97) 65%); backdrop-filter: blur(12px); border: 1.5px solid rgba(var(--accent-rgb), 0.65); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 32px rgba(var(--accent-rgb), 0.18); }
     .parlay-safe-panel { background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(16, 24, 39, 0.95) 55%); border: 1px solid rgba(var(--accent-rgb), 0.55); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16); }
     .parlay-orange-panel { background: linear-gradient(90deg, rgba(234, 88, 12, 0.18) 0%, rgba(16, 24, 39, 0.95) 55%); border: 1px solid rgba(255, 109, 0, 0.58); box-shadow: 0 0 24px rgba(255, 109, 0, 0.16); }
     .text-neon-orange { color: #ff9100; text-shadow: 0 0 12px rgba(255, 109, 0, 0.5); }
@@ -176,15 +177,28 @@
         <p id="loading-text" class="text-sm font-bold text-white">Sincronizando datos en tiempo real...</p>
       </div>
 
-      <!-- TAB 1: PARTIDOS + PARLAYS DESPLEGABLES -->
+      <!-- TAB 1: PARTIDOS + PARLAYS + TABLA ALTA CONFIANZA + RANKING GENERAL -->
       <section id="view-partidos" class="hidden space-y-4">
         <div class="flex flex-wrap items-center gap-2" id="day-filters"></div>
         <div id="parlay-confiable-wrapper" class="parlay-safe-panel rounded-2xl overflow-hidden"></div>
         <div id="parlay-arriesgado-wrapper" class="parlay-orange-panel rounded-2xl overflow-hidden"></div>
 
+        <!-- TABLA 1: MEJORES PICKS DE ALTA CONFIANZA (PROB >= 60%) -->
+        <div class="elite-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-slate-950 uppercase tracking-wider">ELITE ≥ 60%</span>
+              <h2 id="high-conf-title" class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">MEJORES PICKS DE ALTA CONFIANZA (PROB ≥ 60%)</h2>
+            </div>
+            <span id="high-conf-counter" class="mono text-[11px] font-extrabold text-neon-bright"></span>
+          </div>
+          <div id="high-conf-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TABLA 2: RANKING GENERAL TODOS LOS JUEGOS -->
         <div class="lmp-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 id="ranking-title" class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING MEJORES PICKS MULTI-MERCADO</h2>
+            <h2 id="ranking-title" class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING MEJORES PICKS MULTI-MERCADO (CARTELERA COMPLETA)</h2>
             <span id="model-health-mini" class="mono text-[11px] text-slate-300"></span>
           </div>
           <div id="ranking-list" class="space-y-2"></div>
@@ -432,7 +446,6 @@
     let currentReportContext = null;
     let animTimer = null;
 
-    // Helper visual para clima NFL con iconos dinámicos
     function formatNflWeatherVisual(w) {
       if (!w) return { icon: "🏟️", label: "Exterior", badge: "🏟️ Exterior", full: "🏟️ Exterior" };
       const roof = w.roof || "Outdoor";
@@ -817,13 +830,16 @@
 
       if (activeSport === "nba") {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_efficiency * 100)}% Pace-ORtg / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.spread_mae} pts`;
-        document.getElementById("ranking-title").textContent = "RANKING DIARIO NBA · MEJORES PICKS MULTI-MERCADO (SPREAD · TOTALES · ML)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NBA DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("ranking-title").textContent = "RANKING DIARIO NBA · TODOS LOS JUEGOS MULTI-MERCADO (SPREAD · TOTALES · ML)";
       } else if (activeSport === "nhl") {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_poisson * 100)}% xG-Poisson / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.goals_mae} goles`;
-        document.getElementById("ranking-title").textContent = "RANKING DIARIO NHL · MEJORES PICKS MULTI-MERCADO (ML · PUCK LINE · TOTAL GOLES)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NHL DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("ranking-title").textContent = "RANKING DIARIO NHL · TODOS LOS JUEGOS MULTI-MERCADO (ML · PUCK LINE · TOTAL GOLES)";
       } else {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_structural * 100)}% EPA / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.spread_mae} pts`;
-        document.getElementById("ranking-title").textContent = "RANKING DE LA SEMANA NFL · MEJORES PICKS MULTI-MERCADO (SPREAD · TOTALES · ML)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NFL DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("ranking-title").textContent = "RANKING DE LA SEMANA NFL · TODOS LOS JUEGOS MULTI-MERCADO (SPREAD · TOTALES · ML)";
       }
 
       renderDayFilters();
@@ -920,36 +936,57 @@
       renderRankingAndCards();
     }
 
+    function buildRankingRowHtml(g, isEliteRow = false) {
+      const tag = activeSport === "nfl" ? `S${g.week}` : (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : formatDayCompact(g.kickoff));
+      const oddsBadge = g.best_pick.odds ? `<span class="mono text-[10px] text-slate-300">@${Number(g.best_pick.odds).toFixed(2)}</span>` : "";
+      const wBadge = (activeSport === "nfl" && g.simulation?.weather)
+        ? `<span class="mono text-[10px] text-sky-300 ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
+        : "";
+      const rowBg = isEliteRow
+        ? "bg-[#111c33] hover:bg-[#162542] border-neon/40"
+        : "bg-[#131d31] hover:bg-[#18253e] border-white/5 hover:border-neon";
+
+      return `
+        <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl ${rowBg} border px-4 py-3 flex items-center justify-between gap-3 transition">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
+              <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
+              ${wBadge}
+            </div>
+            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs sm:text-sm font-black text-white">${g.best_pick.label} ${oddsBadge}</div>
+            <div class="mono text-xs font-extrabold text-neon-bright">${g.best_pick.prob}%</div>
+          </div>
+        </div>`;
+    }
+
     function renderRankingAndCards() {
       let games = [...(sportData[activeSport]?.games || [])];
       if (selectedFilter !== "ALL") games = games.filter(g => formatDayCompact(g.kickoff) === selectedFilter);
       games.sort((a, b) => (b.best_pick?.prob || 0) - (a.best_pick?.prob || 0));
 
+      // Tabla 1: Solo picks de Alta Confianza (prob >= 60%)
+      const highConfGames = games.filter(g => (g.best_pick?.prob || 0) >= 60.0);
+      const highConfList = document.getElementById("high-conf-list");
+      const highConfCounter = document.getElementById("high-conf-counter");
+
+      if (highConfCounter) {
+        highConfCounter.textContent = `${highConfGames.length} de ${games.length} juegos califican (≥ 60%)`;
+      }
+      if (highConfList) {
+        highConfList.innerHTML = highConfGames.length
+          ? highConfGames.map(g => buildRankingRowHtml(g, true)).join("")
+          : `<div class="rounded-xl bg-[#0d1526] border border-white/10 px-4 py-3 text-xs text-slate-300">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 60%). Revisa la cartelera completa abajo.</div>`;
+      }
+
+      // Tabla 2: Ranking General (todos los partidos del día/jornada)
       const rankList = document.getElementById("ranking-list");
       const grid = document.getElementById("games-grid");
 
-      rankList.innerHTML = games.map(g => {
-        const tag = activeSport === "nfl" ? `S${g.week}` : (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : formatDayCompact(g.kickoff));
-        const oddsBadge = g.best_pick.odds ? `<span class="mono text-[10px] text-slate-300">@${Number(g.best_pick.odds).toFixed(2)}</span>` : "";
-        const wBadge = (activeSport === "nfl" && g.simulation?.weather)
-          ? `<span class="mono text-[10px] text-sky-300 ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
-          : "";
-        return `
-          <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#131d31] hover:bg-[#18253e] border border-white/5 hover:border-neon px-4 py-3 flex items-center justify-between gap-3 transition">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
-                <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
-                ${wBadge}
-              </div>
-              <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
-            </div>
-            <div class="text-right">
-              <div class="text-xs sm:text-sm font-black text-white">${g.best_pick.label} ${oddsBadge}</div>
-              <div class="mono text-xs font-extrabold text-neon-bright">${g.best_pick.prob}%</div>
-            </div>
-          </div>`;
-      }).join("");
+      rankList.innerHTML = games.map(g => buildRankingRowHtml(g, false)).join("");
 
       grid.innerHTML = games.map(g => {
         const s = g.simulation;
@@ -963,6 +1000,7 @@
           ? `<span>Puck Line: <strong class="text-white">${g.home_team} ${s.market_puckline > 0 ? '+' + s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`
           : `<span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+' + s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`;
         const oddsTag = bp.odds ? `<span class="mono text-[11px] text-slate-300 ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
+        const isElite = (bp.prob || 0) >= 60.0;
 
         const nflWeatherBar = (isNfl && s.weather)
           ? `<div class="mono rounded-lg bg-sky-500/10 border border-sky-400/25 px-3 py-1.5 text-[10px] font-bold text-sky-200 mb-2.5 flex items-center justify-between">
@@ -995,7 +1033,7 @@
               <div class="mono rounded-lg bg-[#0b1220] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px] text-slate-200 mb-3">${lineStr}</div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
                 <div class="mono flex items-center justify-between text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">
-                  <span>PICK PRINCIPAL</span>
+                  <span>${isElite ? '★ ALTA CONFIANZA (≥60%)' : 'PICK PRINCIPAL'}</span>
                   <span class="text-slate-400">${s.odds_source || "MERCADO"}</span>
                 </div>
                 <div class="flex items-center justify-between">
