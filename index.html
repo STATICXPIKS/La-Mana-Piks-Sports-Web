@@ -44,6 +44,20 @@
     .pin-key:active, .pin-key-flash { background-color: var(--lock-hex) !important; color: #030712 !important; box-shadow: 0 0 24px var(--lock-hex) !important; transform: scale(0.95); }
     .stat-pill { background-color: #162033; border: 1px solid rgba(255, 255, 255, 0.08); }
     .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
+    .elite-hatch-card {
+      background-color: rgba(16, 26, 46, 0.96);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(var(--accent-rgb), 0.28) 0%, transparent 65%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(var(--accent-rgb), 0.15) 0px,
+          rgba(var(--accent-rgb), 0.15) 6px,
+          rgba(var(--accent-rgb), 0.03) 6px,
+          rgba(var(--accent-rgb), 0.03) 14px
+        );
+      border: 1.5px solid rgba(var(--accent-rgb), 0.75) !important;
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.22), inset 0 0 18px rgba(var(--accent-rgb), 0.09);
+    }
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, #0a1816 75%); }
     .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.14) 0%, #1a110a 75%); }
@@ -183,12 +197,12 @@
         <div id="parlay-confiable-wrapper" class="parlay-safe-panel rounded-2xl overflow-hidden"></div>
         <div id="parlay-arriesgado-wrapper" class="parlay-orange-panel rounded-2xl overflow-hidden"></div>
 
-        <!-- TABLA 1 DESPLEGABLE: MEJORES PICKS DE ALTA CONFIANZA (PROB >= 60%) -->
+        <!-- TABLA 1 DESPLEGABLE: MEJORES PICKS DE ALTA CONFIANZA (PROB >= 63%) -->
         <div class="elite-panel rounded-2xl overflow-hidden">
           <button onclick="toggleParlayDrawer('drawer-high-conf')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
             <div class="flex items-center gap-2.5">
-              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-slate-950 uppercase tracking-wider">ELITE ≥ 60%</span>
-              <h2 id="high-conf-title" class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">MEJORES PICKS DE ALTA CONFIANZA (PROB ≥ 60%)</h2>
+              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-slate-950 uppercase tracking-wider">ELITE ≥ 63%</span>
+              <h2 id="high-conf-title" class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">MEJORES PICKS DE ALTA CONFIANZA (PROB ≥ 63%)</h2>
             </div>
             <div class="flex items-center gap-3">
               <span id="high-conf-counter" class="mono text-[11px] font-extrabold text-neon-bright"></span>
@@ -842,15 +856,15 @@
 
       if (activeSport === "nba") {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_efficiency * 100)}% Pace-ORtg / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.spread_mae} pts`;
-        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NBA DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NBA DE ALTA CONFIANZA (PROB ≥ 63%)";
         document.getElementById("ranking-title").textContent = "RANKING DIARIO NBA · TODOS LOS JUEGOS MULTI-MERCADO (SPREAD · TOTALES · ML)";
       } else if (activeSport === "nhl") {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_poisson * 100)}% xG-Poisson / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.goals_mae} goles`;
-        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NHL DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NHL DE ALTA CONFIANZA (PROB ≥ 63%)";
         document.getElementById("ranking-title").textContent = "RANKING DIARIO NHL · TODOS LOS JUEGOS MULTI-MERCADO (ML · PUCK LINE · TOTAL GOLES)";
       } else {
         document.getElementById("model-health-mini").textContent = `${st.version} | Pesos: ${Math.round(st.weight_structural * 100)}% EPA / ${Math.round(st.weight_ml * 100)}% LGB | MAE: ${st.spread_mae} pts`;
-        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NFL DE ALTA CONFIANZA (PROB ≥ 60%)";
+        document.getElementById("high-conf-title").textContent = "MEJORES PICKS NFL DE ALTA CONFIANZA (PROB ≥ 63%)";
         document.getElementById("ranking-title").textContent = "RANKING DE LA SEMANA NFL · TODOS LOS JUEGOS MULTI-MERCADO (SPREAD · TOTALES · ML)";
       }
 
@@ -954,14 +968,16 @@
       const wBadge = (activeSport === "nfl" && g.simulation?.weather)
         ? `<span class="mono text-[10px] text-sky-300 ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
         : "";
-      const rowBg = isEliteRow
-        ? "bg-[#111c33] hover:bg-[#162542] border-neon/40"
+      const isElite = (g.best_pick?.prob || 0) >= 63.0;
+      const rowBg = (isEliteRow || isElite)
+        ? "elite-hatch-card"
         : "bg-[#131d31] hover:bg-[#18253e] border-white/5 hover:border-neon";
 
       return `
         <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl ${rowBg} border px-4 py-3 flex items-center justify-between gap-3 transition">
           <div>
             <div class="flex items-center gap-2">
+              ${isElite ? '<span class="rounded bg-neon-solid px-1.5 py-0.5 mono text-[9px] font-black text-slate-950">ELITE</span>' : ''}
               <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
               <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
               ${wBadge}
@@ -980,7 +996,7 @@
       if (selectedFilter !== "ALL") games = games.filter(g => formatDayCompact(g.kickoff) === selectedFilter);
       games.sort((a, b) => (b.best_pick?.prob || 0) - (a.best_pick?.prob || 0));
 
-      const highConfGames = games.filter(g => (g.best_pick?.prob || 0) >= 60.0);
+      const highConfGames = games.filter(g => (g.best_pick?.prob || 0) >= 63.0);
       const highConfList = document.getElementById("high-conf-list");
       const highConfCounter = document.getElementById("high-conf-counter");
       const rankCountBadge = document.getElementById("ranking-count-badge");
@@ -994,7 +1010,7 @@
       if (highConfList) {
         highConfList.innerHTML = highConfGames.length
           ? highConfGames.map(g => buildRankingRowHtml(g, true)).join("")
-          : `<div class="rounded-xl bg-[#0d1526] border border-white/10 px-4 py-3 text-xs text-slate-300">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 60%). Despliega la cartelera completa abajo.</div>`;
+          : `<div class="rounded-xl bg-[#0d1526] border border-white/10 px-4 py-3 text-xs text-slate-300">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 63%). Despliega la cartelera completa abajo.</div>`;
       }
 
       const rankList = document.getElementById("ranking-list");
@@ -1014,7 +1030,7 @@
           ? `<span>Puck Line: <strong class="text-white">${g.home_team} ${s.market_puckline > 0 ? '+' + s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`
           : `<span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+' + s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`;
         const oddsTag = bp.odds ? `<span class="mono text-[11px] text-slate-300 ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
-        const isElite = (bp.prob || 0) >= 60.0;
+        const isElite = (bp.prob || 0) >= 63.0;
 
         const nflWeatherBar = (isNfl && s.weather)
           ? `<div class="mono rounded-lg bg-sky-500/10 border border-sky-400/25 px-3 py-1.5 text-[10px] font-bold text-sky-200 mb-2.5 flex items-center justify-between">
@@ -1023,7 +1039,7 @@
           : "";
 
         return `
-          <div class="lmp-card rounded-2xl p-4 flex flex-col justify-between">
+          <div class="${isElite ? 'elite-hatch-card' : 'lmp-card'} rounded-2xl p-4 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2.5">
@@ -1047,7 +1063,7 @@
               <div class="mono rounded-lg bg-[#0b1220] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px] text-slate-200 mb-3">${lineStr}</div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
                 <div class="mono flex items-center justify-between text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">
-                  <span>${isElite ? '★ ALTA CONFIANZA (≥60%)' : 'PICK PRINCIPAL'}</span>
+                  <span>${isElite ? '★ ALTA CONFIANZA (≥63%)' : 'PICK PRINCIPAL'}</span>
                   <span class="text-slate-400">${s.odds_source || "MERCADO"}</span>
                 </div>
                 <div class="flex items-center justify-between">
@@ -1549,7 +1565,7 @@
                  : `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_structural * 100)}% EPA / ${Math.round(st.weight_ml * 100)}% LightGBM · MAE: ${st.spread_mae} pts`);
 
       document.getElementById("audit-blocks-container").innerHTML = blocks.map((blk, idx) => {
-        const games = blk.games || [];
+        const games = [...(blk.games || [])].sort((a, b) => (b.best_pick?.prob || 0) - (a.best_pick?.prob || 0));
         const parlays = blk.parlays || {};
         const title = (isNhl || isNba) ? blk.label : `SEMANA ${blk.week}`;
         const tag = (isNhl || isNba) ? blk.tag : blk.label;
@@ -1584,13 +1600,19 @@
                 ${games.map(g => {
                   const s = g.simulation;
                   const bp = g.best_pick;
+                  const isElite = (bp?.prob || 0) >= 63.0;
                   const proj = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals}` : `${s.proj_home_score}-${s.proj_away_score}`;
-                  let borderC = "border-white/10";
+                  let cardSurface = isElite ? "elite-hatch-card" : "bg-[#101829] border-white/10";
                   let stTag = `<span class="mono text-[11px] font-extrabold text-amber-400">PENDIENTE</span>`;
-                  if (g.audit_status === "WIN") { borderC = "border-emerald-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`; }
-                  else if (g.audit_status === "LOSS") { borderC = "border-rose-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✕ FALLADO (${g.home_score}-${g.away_score})</span>`; }
+                  if (g.audit_status === "WIN") {
+                    if (!isElite) cardSurface = "bg-[#101829] border-emerald-500/45";
+                    stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`;
+                  } else if (g.audit_status === "LOSS") {
+                    if (!isElite) cardSurface = "bg-[#101829] border-rose-500/45";
+                    stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✕ FALLADO (${g.home_score}-${g.away_score})</span>`;
+                  }
                   return `
-                    <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#101829] border ${borderC} p-4 hover:border-neon transition">
+                    <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl border ${cardSurface} p-4 hover:border-neon transition">
                       <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-300">LOCAL</div></div></div>
                         <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
@@ -1598,7 +1620,7 @@
                       </div>
                       <div class="mono flex justify-between text-[10px] text-slate-300 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
                       <div class="lmp-pick-box rounded-xl p-3">
-                        <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
+                        <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">${isElite ? '★ ELITE' : 'PICK'} (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
                         <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
                       </div>
                     </div>`;
