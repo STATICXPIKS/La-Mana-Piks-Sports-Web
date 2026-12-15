@@ -7,60 +7,265 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --accent: #29b6f6; --accent-bright: #38bdf8; --accent-rgb: 41, 182, 246; --accent-grad-1: #0284c7; --accent-grad-2: #29b6f6; }
-    body.theme-nhl { --accent: #10b981; --accent-bright: #34d399; --accent-rgb: 16, 185, 129; --accent-grad-1: #059669; --accent-grad-2: #10b981; }
-    body.theme-nfl { --accent: #29b6f6; --accent-bright: #38bdf8; --accent-rgb: 41, 182, 246; --accent-grad-1: #0284c7; --accent-grad-2: #29b6f6; }
-    body.theme-nba { --accent: #ff6d00; --accent-bright: #ff9100; --accent-rgb: 255, 109, 0; --accent-grad-1: #ea580c; --accent-grad-2: #ff9100; }
-    body {
-      background-color: #0b111e;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.14) 0%, transparent 58%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
+    /* ==================== PALETA PIZARRA ARENA · MODO DÍA (POR DEFECTO) ==================== */
+    :root {
+      --bg-surface: #EEF2F0;
+      --bg-card: #FFFFFF;
+      --border-card: #DCE4E0;
+      --bg-subcard: #F6F9F7;
+      --bg-header: rgba(238, 242, 240, 0.92);
+      --text-primary: #142029;
+      --text-secondary: #4C606D;
+      --text-muted: #6C808D;
+      --grid-line: rgba(20, 32, 41, 0.04);
+      --shadow-card: 0 8px 22px rgba(20, 32, 41, 0.06);
+
+      --accent: #0284c7;
+      --accent-bright: #0369a1;
+      --accent-rgb: 2, 132, 199;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #0ea5e9;
+      --pill-active-text: #FFFFFF;
+
+      --elite-bg: #EBF7F2;
+      --elite-border: #10B981;
+      --elite-stripe: rgba(16, 185, 129, 0.09);
+
+      --parlay-safe-bg: linear-gradient(90deg, rgba(var(--accent-rgb), 0.11) 0%, #FFFFFF 65%);
+      --parlay-orange-bg: linear-gradient(90deg, rgba(234, 88, 12, 0.11) 0%, #FFFFFF 65%);
+      --parlay-orange-text: #C2410C;
     }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .lmp-panel { background: linear-gradient(160deg, rgba(17, 25, 40, 0.92), rgba(11, 17, 30, 0.96)); backdrop-filter: blur(12px); border: 1px solid rgba(var(--accent-rgb), 0.38); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(var(--accent-rgb), 0.09); }
-    .elite-panel { background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(12, 19, 34, 0.97) 65%); backdrop-filter: blur(12px); border: 1.5px solid rgba(var(--accent-rgb), 0.65); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 32px rgba(var(--accent-rgb), 0.18); }
-    .parlay-safe-panel { background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(16, 24, 39, 0.95) 55%); border: 1px solid rgba(var(--accent-rgb), 0.55); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16); }
-    .parlay-orange-panel { background: linear-gradient(90deg, rgba(234, 88, 12, 0.18) 0%, rgba(16, 24, 39, 0.95) 55%); border: 1px solid rgba(255, 109, 0, 0.58); box-shadow: 0 0 24px rgba(255, 109, 0, 0.16); }
-    .text-neon-orange { color: #ff9100; text-shadow: 0 0 12px rgba(255, 109, 0, 0.5); }
-    .lmp-card { background: linear-gradient(165deg, rgba(18, 27, 43, 0.9), rgba(12, 19, 32, 0.95)); border: 1px solid rgba(255, 255, 255, 0.09); transition: all 0.2s ease; }
-    .lmp-card:hover { border-color: rgba(var(--accent-rgb), 0.48); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14); }
-    .lmp-pick-box { background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.11) 0%, rgba(13, 20, 34, 0.96) 100%); border: 1px solid rgba(var(--accent-rgb), 0.38); }
-    .lmp-pill-active { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; font-weight: 800; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.6); border-color: var(--accent-bright); }
-    .lmp-btn-primary { background: linear-gradient(90deg, var(--accent-grad-1) 0%, var(--accent-grad-2) 100%); color: #030712; box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.45); }
-    .lmp-btn-primary:hover { box-shadow: 0 0 34px rgba(var(--accent-rgb), 0.78); filter: brightness(1.06); }
-    .text-neon { color: var(--accent); }
-    .text-neon-bright { color: var(--accent-bright); text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.5); }
-    .border-neon { border-color: rgba(var(--accent-rgb), 0.5); }
-    .bg-neon-soft { background-color: rgba(var(--accent-rgb), 0.14); }
-    .bg-neon-solid { background-color: var(--accent); }
-    .lock-card { --lock-hex: #10b981; --lock-rgb: 16, 185, 129; background: linear-gradient(160deg, rgba(18, 27, 44, 0.94), rgba(11, 17, 30, 0.98)); backdrop-filter: blur(14px); border: 1.5px solid rgba(var(--lock-rgb), 0.55); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(var(--lock-rgb), 0.18); transition: border-color 0.4s ease, box-shadow 0.4s ease; }
-    .pin-key { background-color: rgba(15, 23, 42, 0.85); border: 1px solid rgba(var(--lock-rgb), 0.3); color: #f8fafc; transition: all 0.18s ease; }
-    .pin-key:hover { border-color: var(--lock-hex); background-color: rgba(var(--lock-rgb), 0.18); box-shadow: 0 0 16px rgba(var(--lock-rgb), 0.45); color: var(--lock-hex); }
-    .pin-key:active, .pin-key-flash { background-color: var(--lock-hex) !important; color: #030712 !important; box-shadow: 0 0 24px var(--lock-hex) !important; transform: scale(0.95); }
-    .stat-pill { background-color: #162033; border: 1px solid rgba(255, 255, 255, 0.08); }
-    .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
-    .elite-hatch-card {
-      background-color: rgba(16, 26, 46, 0.96);
+
+    body.theme-nhl {
+      --accent: #059669;
+      --accent-bright: #047857;
+      --accent-rgb: 5, 150, 105;
+      --accent-grad-1: #059669;
+      --accent-grad-2: #10b981;
+    }
+    body.theme-nfl {
+      --accent: #0284c7;
+      --accent-bright: #0369a1;
+      --accent-rgb: 2, 132, 199;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #0ea5e9;
+    }
+    body.theme-nba {
+      --accent: #ea580c;
+      --accent-bright: #c2410c;
+      --accent-rgb: 234, 88, 12;
+      --accent-grad-1: #ea580c;
+      --accent-grad-2: #f97316;
+    }
+
+    /* ==================== PALETA PIZARRA OSCURO · MODO NOCHE (.theme-night) ==================== */
+    body.theme-night {
+      --bg-surface: #161E24;
+      --bg-card: #1E2931;
+      --border-card: #2E3D49;
+      --bg-subcard: #172027;
+      --bg-header: rgba(22, 30, 36, 0.92);
+      --text-primary: #F1F5F8;
+      --text-secondary: #B4C3CE;
+      --text-muted: #8FA2B0;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+      --accent: #29b6f6;
+      --accent-bright: #38bdf8;
+      --accent-rgb: 41, 182, 246;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #29b6f6;
+      --pill-active-text: #061018;
+
+      --elite-bg: #172929;
+      --elite-border: #34D399;
+      --elite-stripe: rgba(52, 211, 153, 0.11);
+
+      --parlay-safe-bg: linear-gradient(90deg, rgba(var(--accent-rgb), 0.16) 0%, #1E2931 60%);
+      --parlay-orange-bg: linear-gradient(90deg, rgba(255, 109, 0, 0.18) 0%, #1E2931 60%);
+      --parlay-orange-text: #FF9E2C;
+    }
+
+    body.theme-night.theme-nhl {
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-rgb: 16, 185, 129;
+      --accent-grad-1: #059669;
+      --accent-grad-2: #10b981;
+    }
+    body.theme-night.theme-nfl {
+      --accent: #29b6f6;
+      --accent-bright: #38bdf8;
+      --accent-rgb: 41, 182, 246;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #29b6f6;
+    }
+    body.theme-night.theme-nba {
+      --accent: #ff6d00;
+      --accent-bright: #ff9100;
+      --accent-rgb: 255, 109, 0;
+      --accent-grad-1: #ea580c;
+      --accent-grad-2: #ff9100;
+    }
+
+    /* ==================== COMPONENTES ADAPTATIVOS ==================== */
+    body {
+      background-color: var(--bg-surface);
       background-image:
-        radial-gradient(circle at 18% 20%, rgba(var(--accent-rgb), 0.28) 0%, transparent 65%),
+        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.08) 0%, transparent 58%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .surface-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-card);
+      backdrop-filter: blur(12px);
+    }
+
+    .lmp-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .elite-panel {
+      background-color: var(--bg-card);
+      background-image: linear-gradient(155deg, rgba(var(--accent-rgb), 0.11) 0%, transparent 65%);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+      box-shadow: var(--shadow-card);
+    }
+
+    .parlay-safe-panel {
+      background: var(--parlay-safe-bg);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.45);
+      box-shadow: var(--shadow-card);
+    }
+
+    .parlay-orange-panel {
+      background: var(--parlay-orange-bg);
+      border: 1.5px solid rgba(234, 88, 12, 0.45);
+      box-shadow: var(--shadow-card);
+    }
+
+    .text-neon-orange { color: var(--parlay-orange-text); }
+
+    .lmp-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+    }
+    .lmp-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      transform: translateY(-1px);
+    }
+
+    .lmp-subcard {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+    }
+
+    .lmp-pick-box {
+      background-color: var(--bg-subcard);
+      background-image: linear-gradient(180deg, rgba(var(--accent-rgb), 0.08) 0%, transparent 100%);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+    }
+
+    .elite-hatch-card {
+      background-color: var(--elite-bg);
+      background-image:
         repeating-linear-gradient(
           -45deg,
-          rgba(var(--accent-rgb), 0.15) 0px,
-          rgba(var(--accent-rgb), 0.15) 6px,
-          rgba(var(--accent-rgb), 0.03) 6px,
-          rgba(var(--accent-rgb), 0.03) 14px
+          var(--elite-stripe) 0px,
+          var(--elite-stripe) 6px,
+          transparent 6px,
+          transparent 14px
         );
-      border: 1.5px solid rgba(var(--accent-rgb), 0.75) !important;
-      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.22), inset 0 0 18px rgba(var(--accent-rgb), 0.09);
+      border: 1.5px solid var(--elite-border) !important;
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
     }
+    .elite-hatch-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .lmp-pill-idle {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-secondary);
+    }
+    .lmp-pill-idle:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .lmp-pill-active {
+      background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2));
+      color: var(--pill-active-text);
+      font-weight: 800;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.28);
+    }
+
+    .lmp-btn-primary {
+      background: linear-gradient(90deg, var(--accent-grad-1) 0%, var(--accent-grad-2) 100%);
+      color: var(--pill-active-text);
+      box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.3);
+    }
+    .lmp-btn-primary:hover { filter: brightness(1.06); }
+
+    .lmp-input {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+    }
+    .lmp-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-card); }
+
+    .text-neon { color: var(--accent); }
+    .text-neon-bright { color: var(--accent-bright); }
+    .border-neon { border-color: rgba(var(--accent-rgb), 0.45); }
+    .bg-neon-soft { background-color: rgba(var(--accent-rgb), 0.12); }
+    .bg-neon-solid { background-color: var(--accent); }
+    .text-on-accent { color: var(--pill-active-text); }
+
+    .stat-pill {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+    }
+
+    .elite-glow {
+      background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2));
+      color: var(--pill-active-text);
+    }
+
+    /* Pantalla de bloqueo conserva contraste nocturno limpio */
+    .lock-card { --lock-hex: #10b981; --lock-rgb: 16, 185, 129; background: linear-gradient(160deg, rgba(22, 30, 36, 0.96), rgba(15, 21, 26, 0.98)); backdrop-filter: blur(14px); border: 1.5px solid rgba(var(--lock-rgb), 0.55); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); transition: border-color 0.4s ease; }
+    .pin-key { background-color: rgba(30, 41, 49, 0.9); border: 1px solid rgba(var(--lock-rgb), 0.3); color: #f8fafc; transition: all 0.18s ease; }
+    .pin-key:hover { border-color: var(--lock-hex); background-color: rgba(var(--lock-rgb), 0.18); color: var(--lock-hex); }
+    .pin-key:active, .pin-key-flash { background-color: var(--lock-hex) !important; color: #030712 !important; transform: scale(0.95); }
+
+    /* Canchas animación */
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
-    .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, #0a1816 75%); }
-    .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.14) 0%, #1a110a 75%); }
+    .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, #0a1816 75%); }
+    .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.16) 0%, #1a110a 75%); }
+
     @keyframes liveBlink {
       0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px #22c55e, 0 0 18px #22c55e; }
       50% { opacity: 0.3; transform: scale(0.82); box-shadow: 0 0 2px #22c55e; }
@@ -71,7 +276,7 @@
 <body class="theme-nfl min-h-screen antialiased">
 
   <!-- ==================== 1. PANTALLA DE ACCESO (4 MASCOTAS) ==================== -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#090e1a]/95 backdrop-blur-md px-4">
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#161E24]/95 backdrop-blur-md px-4">
     <div id="lock-card" class="lock-card w-full max-w-[430px] rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
       <div id="lock-glow-orb" class="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full bg-emerald-500/20 blur-3xl transition-colors duration-500"></div>
       <div id="lock-badge" class="mb-2 inline-block rounded-full border border-emerald-400/50 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase transition-colors duration-300">
@@ -127,68 +332,74 @@
 
   <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE ==================== -->
   <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between px-4 py-6 select-none relative overflow-hidden">
-    <div id="hub-ambient-glow" class="pointer-events-none fixed inset-0 transition-all duration-700" style="background: radial-gradient(circle at 50% 45%, rgba(255, 109, 0, 0.20) 0%, transparent 65%);"></div>
+    <div id="hub-ambient-glow" class="pointer-events-none fixed inset-0 transition-all duration-700" style="background: radial-gradient(circle at 50% 45%, rgba(234, 88, 12, 0.10) 0%, transparent 65%);"></div>
 
     <div class="relative z-10 mx-auto w-full max-w-5xl">
-      <div class="flex items-center justify-between mb-4">
-        <div class="mono text-xs font-extrabold tracking-widest text-slate-300 uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
-        <button onclick="lockApp()" class="rounded-full border border-white/20 bg-slate-900/80 hover:border-white/50 px-4 py-1.5 text-xs font-bold text-slate-200 transition">Bloquear</button>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="mono text-xs font-extrabold tracking-widest text-sub uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleThemeMode()" class="theme-toggle-btn lmp-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold transition">🌙 Noche</button>
+          <button onclick="lockApp()" class="lmp-pill-idle rounded-full px-4 py-1.5 text-xs font-bold transition">Bloquear</button>
+        </div>
       </div>
 
       <div class="text-center mb-6">
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase drop-shadow-md">
-          MODELOS CUANTITATIVOS <span id="hub-ia-accent" class="text-orange-400 transition-colors duration-300">IA</span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-main uppercase">
+          MODELOS CUANTITATIVOS <span id="hub-ia-accent" class="text-neon transition-colors duration-300">IA</span>
         </h1>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
+        <p class="text-xs sm:text-sm text-sub mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
       </div>
 
       <div class="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
-        <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121b2e]/90 hover:bg-white/15 hover:scale-105 text-xl font-black text-white shadow-xl transition">‹</button>
+        <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full lmp-card text-xl font-black text-main hover:scale-105 transition">‹</button>
         <div id="carousel-touch-zone" class="w-full max-w-[470px] transition-all duration-300"></div>
-        <button onclick="nextSportCard()" aria-label="Siguiente" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121b2e]/90 hover:bg-white/15 hover:scale-105 text-xl font-black text-white shadow-xl transition">›</button>
+        <button onclick="nextSportCard()" aria-label="Siguiente" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full lmp-card text-xl font-black text-main hover:scale-105 transition">›</button>
       </div>
 
       <div class="mt-6 flex flex-col items-center gap-4">
         <div id="carousel-dots" class="flex items-center gap-2.5"></div>
         <div class="flex sm:hidden items-center gap-4">
-          <button onclick="prevSportCard()" class="rounded-full border border-white/20 bg-[#121b2e] px-5 py-2 text-xs font-extrabold text-white">‹ Anterior</button>
-          <button onclick="nextSportCard()" class="rounded-full border border-white/20 bg-[#121b2e] px-5 py-2 text-xs font-extrabold text-white">Siguiente ›</button>
+          <button onclick="prevSportCard()" class="lmp-card rounded-full px-5 py-2 text-xs font-extrabold text-main">‹ Anterior</button>
+          <button onclick="nextSportCard()" class="lmp-card rounded-full px-5 py-2 text-xs font-extrabold text-main">Siguiente ›</button>
         </div>
       </div>
     </div>
 
-    <div class="relative z-10 text-center mono text-[11px] text-slate-400 mt-6">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
+    <div class="relative z-10 text-center mono text-[11px] text-muted mt-6">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
   </div>
 
   <!-- ==================== 3. INTERFAZ DEL DEPORTE ACTIVO (NHL / NFL / NBA) ==================== -->
   <div id="sport-workspace" class="hidden">
-    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b111e]/90 backdrop-blur-md">
+    <header class="surface-header sticky top-0 z-30">
       <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-3">
-          <button onclick="backToHub()" class="rounded-full border border-white/20 bg-white/5 hover:border-neon px-3.5 py-1.5 text-xs font-extrabold text-slate-200 transition">← Hub</button>
+          <button onclick="backToHub()" class="lmp-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold transition">← Hub</button>
           <div class="flex items-center gap-2.5">
             <img id="ws-mascot-img" src="" class="h-9 w-9 object-contain">
             <div class="flex items-center gap-2">
               <span id="ws-league-badge" class="rounded-md border border-neon bg-neon-soft px-2 py-0.5 mono text-[11px] font-black text-neon uppercase">NBA</span>
-              <span id="ws-title" class="text-sm sm:text-base font-black tracking-wide text-white uppercase">DUNK-IA</span>
+              <span id="ws-title" class="text-sm sm:text-base font-black tracking-wide text-main uppercase">DUNK-IA</span>
               <span id="ws-version-badge" class="mono hidden sm:inline-block rounded-full border border-neon bg-neon-soft px-2.5 py-0.5 text-[10px] font-bold text-neon-bright">CARGANDO...</span>
             </div>
           </div>
         </div>
-        <nav class="flex items-center gap-1.5 overflow-x-auto">
-          <button onclick="switchTab('partidos')" id="tab-partidos" class="nav-pill lmp-pill-active rounded-full border border-transparent px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition">PARTIDOS</button>
-          <button onclick="switchTab('simulador')" id="tab-simulador" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">SIMULADOR</button>
-          <button onclick="switchTab('auditoria')" id="tab-auditoria" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">AUDITORÍA</button>
-          <button onclick="switchTab('noticias')" id="tab-noticias" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">NOTICIAS</button>
-          <button onclick="switchTab('equipos')" id="tab-equipos" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">EQUIPOS</button>
-        </nav>
+        <div class="flex items-center gap-2 overflow-x-auto">
+          <nav class="flex items-center gap-1.5">
+            <button onclick="switchTab('partidos')" id="tab-partidos" class="nav-pill lmp-pill-active rounded-full border border-transparent px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition">PARTIDOS</button>
+            <button onclick="switchTab('simulador')" id="tab-simulador" class="nav-pill text-sub hover:text-main rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition">SIMULADOR</button>
+            <button onclick="switchTab('auditoria')" id="tab-auditoria" class="nav-pill text-sub hover:text-main rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition">AUDITORÍA</button>
+            <button onclick="switchTab('noticias')" id="tab-noticias" class="nav-pill text-sub hover:text-main rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition">NOTICIAS</button>
+            <button onclick="switchTab('equipos')" id="tab-equipos" class="nav-pill text-sub hover:text-main rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition">EQUIPOS</button>
+          </nav>
+          <button onclick="toggleThemeMode()" class="theme-toggle-btn lmp-pill-idle shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition">🌙 Noche</button>
+        </div>
       </div>
     </header>
 
     <main class="mx-auto max-w-[1380px] px-4 py-5">
       <div id="loading-banner" class="lmp-panel mb-6 rounded-2xl p-8 text-center">
         <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-neon border-t-transparent mb-3"></div>
-        <p id="loading-text" class="text-sm font-bold text-white">Sincronizando datos en tiempo real...</p>
+        <p id="loading-text" class="text-sm font-bold text-main">Sincronizando datos en tiempo real...</p>
       </div>
 
       <!-- TAB 1: PARTIDOS + PARLAYS + TABLAS DESPLEGABLES -->
@@ -199,9 +410,9 @@
 
         <!-- TABLA 1 DESPLEGABLE: MEJORES PICKS DE ALTA CONFIANZA (PROB >= 63%) -->
         <div class="elite-panel rounded-2xl overflow-hidden">
-          <button onclick="toggleParlayDrawer('drawer-high-conf')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
+          <button onclick="toggleParlayDrawer('drawer-high-conf')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
             <div class="flex items-center gap-2.5">
-              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-slate-950 uppercase tracking-wider">ELITE ≥ 63%</span>
+              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-on-accent uppercase tracking-wider">ELITE ≥ 63%</span>
               <h2 id="high-conf-title" class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">MEJORES PICKS DE ALTA CONFIANZA (PROB ≥ 63%)</h2>
             </div>
             <div class="flex items-center gap-3">
@@ -209,24 +420,24 @@
               <span id="drawer-high-conf-arrow" class="mono text-[11px] font-extrabold text-neon-bright">▴ OCULTAR</span>
             </div>
           </button>
-          <div id="drawer-high-conf-body" class="border-t border-white/10 px-4 sm:px-5 py-4 bg-[#0b1220]/70 space-y-2">
+          <div id="drawer-high-conf-body" class="border-t border-theme px-4 sm:px-5 py-4 lmp-subcard space-y-2">
             <div id="high-conf-list" class="space-y-2"></div>
           </div>
         </div>
 
         <!-- TABLA 2 DESPLEGABLE: RANKING GENERAL TODOS LOS JUEGOS -->
         <div class="lmp-panel rounded-2xl overflow-hidden">
-          <button onclick="toggleParlayDrawer('drawer-ranking-all')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
+          <button onclick="toggleParlayDrawer('drawer-ranking-all')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
             <div class="flex items-center gap-2.5">
               <span id="ranking-count-badge" class="rounded-full border border-neon bg-neon-soft px-2.5 py-0.5 mono text-[10px] font-extrabold text-neon uppercase tracking-wider">CARTELERA</span>
               <h2 id="ranking-title" class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING MEJORES PICKS MULTI-MERCADO (CARTELERA COMPLETA)</h2>
             </div>
             <div class="flex items-center gap-3">
-              <span id="model-health-mini" class="mono hidden md:inline text-[11px] text-slate-300"></span>
+              <span id="model-health-mini" class="mono hidden md:inline text-[11px] text-sub"></span>
               <span id="drawer-ranking-all-arrow" class="mono text-[11px] font-extrabold text-neon-bright">▾ DESPLEGAR</span>
             </div>
           </button>
-          <div id="drawer-ranking-all-body" class="hidden border-t border-white/10 px-4 sm:px-5 py-4 bg-[#0b1220]/70 space-y-2">
+          <div id="drawer-ranking-all-body" class="hidden border-t border-theme px-4 sm:px-5 py-4 lmp-subcard space-y-2">
             <div id="ranking-list" class="space-y-2"></div>
           </div>
         </div>
@@ -239,11 +450,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">LOCAL</label>
-            <select id="sim-home" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
+            <select id="sim-home" onchange="updateSimulatorPreview()" class="lmp-input w-full rounded-xl px-4 py-3 text-sm font-bold"></select>
           </div>
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">VISITANTE</label>
-            <select id="sim-away" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
+            <select id="sim-away" onchange="updateSimulatorPreview()" class="lmp-input w-full rounded-xl px-4 py-3 text-sm font-bold"></select>
           </div>
         </div>
 
@@ -251,86 +462,86 @@
           <div class="mx-auto max-w-2xl grid grid-cols-3 items-center text-center">
             <div class="flex flex-col items-center">
               <img id="sim-home-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
-              <div id="sim-home-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-home-sub" class="mono text-[11px] text-slate-300 mt-0.5">-</div>
+              <div id="sim-home-name" class="text-sm sm:text-base font-black text-main">-</div>
+              <div id="sim-home-sub" class="mono text-[11px] text-sub mt-0.5">-</div>
             </div>
             <div class="text-2xl sm:text-3xl font-black italic text-neon-bright">VS</div>
             <div class="flex flex-col items-center">
               <img id="sim-away-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
-              <div id="sim-away-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-away-sub" class="mono text-[11px] text-slate-300 mt-0.5">-</div>
+              <div id="sim-away-name" class="text-sm sm:text-base font-black text-main">-</div>
+              <div id="sim-away-sub" class="mono text-[11px] text-sub mt-0.5">-</div>
             </div>
           </div>
         </div>
 
-        <button onclick="loadMarketOddsIfAvailable()" class="w-full rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 py-3.5 text-xs font-black tracking-wider text-white uppercase shadow-lg hover:brightness-110 transition">
+        <button onclick="loadMarketOddsIfAvailable()" class="w-full rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 py-3.5 text-xs font-black tracking-wider text-white uppercase shadow-md hover:brightness-110 transition">
           CARGAR CUOTAS Y LÍNEAS EN VIVO
         </button>
 
         <div class="lmp-panel rounded-2xl p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-            <span class="text-xs font-extrabold text-white uppercase">AJUSTAR LÍNEAS O CUOTAS MANUALMENTE (DECIMAL EJ. 1.91 O AMERICANO EJ. -110)</span>
-            <span id="sim-odds-source-badge" class="mono text-[11px] text-neon">▲</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-theme pb-3">
+            <span class="text-xs font-extrabold text-main uppercase">AJUSTAR LÍNEAS O CUOTAS MANUALMENTE (DECIMAL EJ. 1.91 O AMERICANO EJ. -110)</span>
+            <span id="sim-odds-source-badge" class="mono text-[11px] font-bold text-neon">▲</span>
           </div>
 
           <div>
-            <div class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">1. MONEYLINE (ML)</div>
+            <div class="mono text-[11px] font-bold text-sub uppercase mb-2">1. MONEYLINE (ML)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota ML Local</label>
-                <input type="text" id="sim-ml-home" placeholder="ej. 1.85 o -118" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota ML Local</label>
+                <input type="text" id="sim-ml-home" placeholder="ej. 1.85 o -118" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota ML Visitante</label>
-                <input type="text" id="sim-ml-away" placeholder="ej. 2.00 o +100" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota ML Visitante</label>
+                <input type="text" id="sim-ml-away" placeholder="ej. 2.00 o +100" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
             </div>
           </div>
 
           <div>
-            <div id="sim-spread-section-title" class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">2. POINT SPREAD / PUCK LINE</div>
+            <div id="sim-spread-section-title" class="mono text-[11px] font-bold text-sub uppercase mb-2">2. POINT SPREAD / PUCK LINE</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Línea Local</label>
-                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-4.5" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Línea Local</label>
+                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-4.5" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold text-neon">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota Local</label>
-                <input type="text" id="sim-odds-spread-home" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota Local</label>
+                <input type="text" id="sim-odds-spread-home" value="1.91" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Línea Visitante</label>
-                <input type="text" id="sim-line-spread-away" readonly placeholder="+4.5" class="mono w-full rounded-xl bg-[#0c1322]/60 border border-white/10 px-4 py-2.5 text-sm font-bold text-neon">
+                <label class="block text-[11px] text-sub mb-1">Línea Visitante</label>
+                <input type="text" id="sim-line-spread-away" readonly placeholder="+4.5" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold text-neon opacity-80">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota Visitante</label>
-                <input type="text" id="sim-odds-spread-away" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota Visitante</label>
+                <input type="text" id="sim-odds-spread-away" value="1.91" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
             </div>
           </div>
 
           <div>
-            <div id="sim-total-section-title" class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">3. TOTAL DE PUNTOS / GOLES (OVER / UNDER)</div>
+            <div id="sim-total-section-title" class="mono text-[11px] font-bold text-sub uppercase mb-2">3. TOTAL DE PUNTOS / GOLES (OVER / UNDER)</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Línea Total</label>
-                <input type="number" step="0.5" id="sim-line-total" placeholder="224.5" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Línea Total</label>
+                <input type="number" step="0.5" id="sim-line-total" placeholder="224.5" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold text-neon">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota Over</label>
-                <input type="text" id="sim-odds-over" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota Over</label>
+                <input type="text" id="sim-odds-over" value="1.91" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-300 mb-1">Cuota Under</label>
-                <input type="text" id="sim-odds-under" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-sub mb-1">Cuota Under</label>
+                <input type="text" id="sim-odds-under" value="1.91" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
               <div>
-                <label id="sim-adj-home-lbl" class="block text-[11px] text-slate-300 mb-1">Ajuste Local</label>
-                <input type="number" step="0.5" id="sim-adj-home" value="0" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label id="sim-adj-home-lbl" class="block text-[11px] text-sub mb-1">Ajuste Local</label>
+                <input type="number" step="0.5" id="sim-adj-home" value="0" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
               <div>
-                <label id="sim-adj-away-lbl" class="block text-[11px] text-slate-300 mb-1">Ajuste Visita</label>
-                <input type="number" step="0.5" id="sim-adj-away" value="0" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label id="sim-adj-away-lbl" class="block text-[11px] text-sub mb-1">Ajuste Visita</label>
+                <input type="number" step="0.5" id="sim-adj-away" value="0" class="lmp-input mono w-full rounded-xl px-4 py-2.5 text-sm font-bold">
               </div>
             </div>
           </div>
@@ -342,7 +553,7 @@
       <!-- TAB 3: AUDITORÍA (FECHAS Y PARLAYS DESPLEGABLES) -->
       <section id="view-auditoria" class="hidden space-y-5">
         <div class="lmp-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div id="audit-calibration-summary" class="mono text-xs text-slate-200"></div>
+          <div id="audit-calibration-summary" class="mono text-xs text-main font-semibold"></div>
           <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-full border border-neon bg-neon-soft px-4 py-1.5 text-[11px] font-extrabold text-neon-bright transition">Recalibrar Modelo</button>
         </div>
 
@@ -352,7 +563,7 @@
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="mono border-b border-white/10 text-[11px] text-slate-300">
+              <thead class="mono border-b border-theme text-[11px] text-sub">
                 <tr>
                   <th class="py-2 px-3">VERSIÓN</th>
                   <th class="py-2 px-3">FECHA</th>
@@ -361,7 +572,7 @@
                   <th class="py-2 px-3">MAE</th>
                 </tr>
               </thead>
-              <tbody id="calibration-table" class="mono divide-y divide-white/5"></tbody>
+              <tbody id="calibration-table" class="mono divide-y divide-black/5"></tbody>
             </table>
           </div>
         </div>
@@ -370,8 +581,8 @@
       <!-- TAB 4: NOTICIAS -->
       <section id="view-noticias" class="hidden space-y-5">
         <div class="lmp-panel rounded-2xl p-5">
-          <h2 id="news-header-title" class="text-base font-black text-white uppercase">NOTICIAS Y ALERTAS EXTRA-CANCHA (ESPAÑOL)</h2>
-          <p class="text-xs text-slate-300 mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
+          <h2 id="news-header-title" class="text-base font-black text-main uppercase">NOTICIAS Y ALERTAS EXTRA-CANCHA (ESPAÑOL)</h2>
+          <p class="text-xs text-sub mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 space-y-3" id="news-list"></div>
@@ -387,63 +598,64 @@
         <div class="lmp-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead id="teams-table-head" class="mono border-b border-white/10 bg-[#0d1526] text-[11px] font-extrabold text-neon"></thead>
-              <tbody id="teams-table-body" class="divide-y divide-white/5"></tbody>
+              <thead id="teams-table-head" class="mono border-b border-theme lmp-subcard text-[11px] font-extrabold text-neon"></thead>
+              <tbody id="teams-table-body" class="divide-y divide-black/5"></tbody>
             </table>
           </div>
         </div>
       </section>
     </main>
   </div>
+
   <!-- ==================== MODAL 1: CANCHA / PISTA ANIMADA ==================== -->
-  <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#060a14]/90 backdrop-blur-md p-4">
+  <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
     <div class="lmp-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative">
       <div class="flex items-center justify-between mb-4">
         <span id="anim-header-label" class="mono text-xs font-extrabold tracking-widest text-neon uppercase">ANALIZANDO EN TIEMPO REAL · LIVE</span>
         <span class="mono flex items-center gap-1.5 text-xs font-extrabold text-rose-500"><span class="h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping"></span> LIVE</span>
       </div>
       <div id="anim-arena-container" class="relative h-48 w-full rounded-2xl border-2 border-neon overflow-hidden mb-5 flex"></div>
-      <div class="h-2 w-full rounded-full bg-slate-900 overflow-hidden mb-5">
+      <div class="h-2 w-full rounded-full lmp-subcard overflow-hidden mb-5">
         <div id="anim-progress-bar" class="h-full bg-neon-solid transition-all duration-500" style="width: 10%"></div>
       </div>
-      <div id="anim-console-logs" class="mono space-y-1.5 text-[11px] sm:text-xs text-slate-200 min-h-[145px]"></div>
+      <div id="anim-console-logs" class="mono space-y-1.5 text-[11px] sm:text-xs text-main min-h-[145px]"></div>
       <div class="mt-5 text-center">
-        <button onclick="skipAnimationAndShowReport()" class="rounded-full border border-white/20 bg-white/5 hover:border-neon px-5 py-2 text-xs font-extrabold text-slate-200 uppercase transition">SALTAR ›</button>
+        <button onclick="skipAnimationAndShowReport()" class="lmp-pill-idle rounded-full px-5 py-2 text-xs font-extrabold uppercase transition">SALTAR ›</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL 2: REPORTE COMPLETO + ELITE BET / VALUE BET ==================== -->
-  <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#060a14]/90 backdrop-blur-md p-3 sm:p-6">
-    <div class="mx-auto max-w-4xl rounded-3xl bg-[#0e1525] border border-neon overflow-hidden">
-      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-[#0a101d]">
-        <h2 id="rep-title" class="text-base sm:text-lg font-black text-white">Matchup</h2>
-        <button onclick="closeReportModal()" class="rounded-lg border border-white/20 bg-white/5 hover:border-neon px-3 py-1.5 text-xs font-extrabold text-slate-200">✕ CERRAR</button>
+  <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/75 backdrop-blur-md p-3 sm:p-6">
+    <div class="mx-auto max-w-4xl rounded-3xl lmp-panel border border-neon overflow-hidden">
+      <div class="flex items-center justify-between border-b border-theme px-6 py-4 lmp-subcard">
+        <h2 id="rep-title" class="text-base sm:text-lg font-black text-main">Matchup</h2>
+        <button onclick="closeReportModal()" class="lmp-pill-idle rounded-lg px-3 py-1.5 text-xs font-extrabold">✕ CERRAR</button>
       </div>
 
       <div class="p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div id="rep-subtitle" class="mono text-xs font-extrabold text-neon uppercase">LA MAÑA PICKS · MONTE CARLO 25,000 SIMS</div>
-            <div id="rep-metrics-line" class="mono text-xs text-slate-300 mt-1"></div>
+            <div id="rep-metrics-line" class="mono text-xs text-sub mt-1"></div>
           </div>
           <div class="flex items-center gap-2.5">
             <img id="rep-home-logo" src="" class="h-8 w-8 object-contain">
-            <span id="rep-home-code" class="font-black text-sm text-white"></span>
+            <span id="rep-home-code" class="font-black text-sm text-main"></span>
             <span class="mono text-xs font-extrabold text-neon">VS</span>
-            <span id="rep-away-code" class="font-black text-sm text-white"></span>
+            <span id="rep-away-code" class="font-black text-sm text-main"></span>
             <img id="rep-away-logo" src="" class="h-8 w-8 object-contain">
           </div>
         </div>
 
-        <div id="rep-context-box" class="rounded-2xl bg-[#0a101d] border border-white/10 p-4 space-y-1.5 text-xs"></div>
+        <div id="rep-context-box" class="rounded-2xl lmp-subcard p-4 space-y-1.5 text-xs"></div>
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="mono text-xs font-extrabold text-neon uppercase">PROBABILIDADES REALES DEL MODELO VS. VALOR DE MERCADO</h3>
-            <span id="rep-odds-source-note" class="text-[11px] text-slate-300">Haz clic en la cuota para editar con la de tu casino</span>
+            <span id="rep-odds-source-note" class="text-[11px] text-sub">Haz clic en la cuota para editar con la de tu casino</span>
           </div>
-          <div id="rep-markets-rows" class="divide-y divide-white/5 border-t border-b border-white/10"></div>
+          <div id="rep-markets-rows" class="divide-y divide-black/10 border-t border-b border-theme"></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -451,10 +663,10 @@
           <div id="rep-best-ev-card" class="lmp-card rounded-2xl p-5 flex items-center justify-between"></div>
         </div>
 
-        <div class="rounded-2xl bg-[#0a101d] border border-white/10 p-4">
+        <div class="rounded-2xl lmp-subcard p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-bold text-slate-200">Marcadores Exactos Más Probables (Top 8):</span>
-            <span id="rep-extra-notes" class="mono text-[11px] text-slate-300"></span>
+            <span class="text-xs font-bold text-main">Marcadores Exactos Más Probables (Top 8):</span>
+            <span id="rep-extra-notes" class="mono text-[11px] text-sub"></span>
           </div>
           <div id="rep-exact-scores" class="flex flex-wrap gap-2"></div>
         </div>
@@ -471,6 +683,33 @@
     let selectedFilter = "ALL";
     let currentReportContext = null;
     let animTimer = null;
+
+    /* ==================== GESTIÓN DE MODO DÍA (PIZARRA ARENA) / MODO NOCHE ==================== */
+    let isNightMode = localStorage.getItem("lmp_theme_mode") === "night";
+
+    function applyBodyClasses() {
+      const classes = [`theme-${activeSport}`, "min-h-screen", "antialiased"];
+      if (isNightMode) classes.push("theme-night");
+      document.body.className = classes.join(" ");
+
+      document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+        btn.textContent = isNightMode ? "☀️ Día" : "🌙 Noche";
+      });
+    }
+
+    function toggleThemeMode() {
+      isNightMode = !isNightMode;
+      localStorage.setItem("lmp_theme_mode", isNightMode ? "night" : "day");
+      applyBodyClasses();
+      if (!document.getElementById("hub-screen").classList.contains("hidden")) {
+        renderCarouselCard();
+      }
+      if (!document.getElementById("sport-workspace").classList.contains("hidden") && sportData[activeSport]) {
+        renderWorkspace();
+      }
+    }
+
+    applyBodyClasses();
 
     function formatNflWeatherVisual(w) {
       if (!w) return { icon: "🏟️", label: "Exterior", badge: "🏟️ Exterior", full: "🏟️ Exterior" };
@@ -611,17 +850,17 @@
     function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
 
     const LEAGUE_WATERMARKS = {
-      nhl: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png", filter: "drop-shadow(0 0 28px rgba(16, 185, 129, 0.85)) sepia(1) hue-rotate(105deg) saturate(4)" },
-      nfl: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png", filter: "drop-shadow(0 0 28px rgba(41, 182, 246, 0.85)) sepia(1) hue-rotate(165deg) saturate(4)" },
-      nba: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png", filter: "drop-shadow(0 0 28px rgba(255, 109, 0, 0.85)) sepia(1) hue-rotate(345deg) saturate(5)" },
-      mlb: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png", filter: "drop-shadow(0 0 28px rgba(250, 204, 21, 0.85)) sepia(1) hue-rotate(15deg) saturate(5)" },
+      nhl: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png", filter: "sepia(1) hue-rotate(105deg) saturate(3.5)" },
+      nfl: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png", filter: "sepia(1) hue-rotate(165deg) saturate(3.5)" },
+      nba: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png", filter: "sepia(1) hue-rotate(345deg) saturate(4)" },
+      mlb: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png", filter: "sepia(1) hue-rotate(15deg) saturate(4)" },
     };
 
     const SPORT_CARDS = [
-      { id: "nba", league: "NBA BALONCESTO", title: "DUNK-IA", desc: "Pace, ORtg/DRtg, Bajas, NBA Cup y Spreads.", mascot: "mascota-nba.png", fallbackEmoji: "🏀", cta: "ENTRAR A LA DUELA", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(255, 109, 0, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(44, 25, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-orange-400/70 shadow-[0_0_45px_rgba(255,109,0,0.28)]", badgeStyle: "border-orange-400/50 bg-orange-500/15 text-orange-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(255,109,0,0.65)]", effTextClass: "text-orange-400", btnStyle: "bg-gradient-to-r from-orange-500 to-amber-400 text-slate-950 shadow-[0_0_26px_rgba(255,109,0,0.55)] hover:brightness-110", dotColor: "bg-orange-400 shadow-[0_0_10px_#ff6d00]", iaTextClass: "text-orange-400" },
-      { id: "nhl", league: "NHL HOCKEY", title: "FROST-IA", desc: "xG, Porteros SV%, PP/PK y Totales.", mascot: "mascota-nhl.png", fallbackEmoji: "🏒", cta: "ENTRAR AL HIELO", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(16, 40, 34, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.28)]", badgeStyle: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(16,185,129,0.65)]", effTextClass: "text-emerald-400", btnStyle: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_26px_rgba(16,185,129,0.55)] hover:brightness-110", dotColor: "bg-emerald-400 shadow-[0_0_10px_#10b981]", iaTextClass: "text-emerald-400" },
-      { id: "nfl", league: "NFL FÚTBOL AMERICANO", title: "BLITZ-IA", desc: "EPA/Play, QB-Adj, Clima y Spreads.", mascot: "mascota-nfl.png", fallbackEmoji: "🏈", cta: "ENTRAR AL EMPARRILLADO", active: true, ambientBg: "radial-gradient(circle at 50% 45%, rgba(41, 182, 246, 0.20) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(14, 33, 52, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)", borderGlow: "border-sky-400/70 shadow-[0_0_45px_rgba(41,182,246,0.28)]", badgeStyle: "border-sky-400/50 bg-sky-500/15 text-sky-300", mascotGlow: "drop-shadow-[0_0_24px_rgba(41,182,246,0.65)]", effTextClass: "text-sky-400", btnStyle: "bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_26px_rgba(41,182,246,0.55)] hover:brightness-110", dotColor: "bg-sky-400 shadow-[0_0_10px_#29b6f6]", iaTextClass: "text-sky-400" },
-      { id: "mlb", league: "MLB BÉISBOL", title: "SLUGGER-IA", desc: "xERA, Platoon Splits, NRFI y Ponches.", mascot: "mascota-mlb.png", fallbackEmoji: "⚾", cta: "PRÓXIMAMENTE", active: false, ambientBg: "radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.18) 0%, transparent 65%)", cardBg: "linear-gradient(160deg, rgba(42, 37, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)", borderGlow: "border-yellow-400/70 shadow-[0_0_45px_rgba(250,204,21,0.26)]", badgeStyle: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200", mascotGlow: "drop-shadow-[0_0_24px_rgba(250,204,21,0.65)]", effTextClass: "text-yellow-300", btnStyle: "bg-gradient-to-r from-yellow-400/45 to-amber-300/45 text-yellow-100 cursor-not-allowed", dotColor: "bg-yellow-400 shadow-[0_0_10px_#facc15]", iaTextClass: "text-yellow-300" },
+      { id: "nba", league: "NBA BALONCESTO", title: "DUNK-IA", desc: "Pace, ORtg/DRtg, Bajas, NBA Cup y Spreads.", mascot: "mascota-nba.png", fallbackEmoji: "🏀", cta: "ENTRAR A LA DUELA", active: true, ambientRgb: "234, 88, 12", borderDay: "border-orange-500/50", borderNight: "border-orange-400/65", badgeDay: "border-orange-500/35 bg-orange-500/10 text-orange-700", badgeNight: "border-orange-400/50 bg-orange-500/15 text-orange-300", effDay: "text-orange-600", effNight: "text-orange-400", btnStyle: "bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md hover:brightness-110", dotColor: "bg-orange-500" },
+      { id: "nhl", league: "NHL HOCKEY", title: "FROST-IA", desc: "xG, Porteros SV%, PP/PK y Totales.", mascot: "mascota-nhl.png", fallbackEmoji: "🏒", cta: "ENTRAR AL HIELO", active: true, ambientRgb: "5, 150, 105", borderDay: "border-emerald-600/50", borderNight: "border-emerald-400/65", badgeDay: "border-emerald-600/35 bg-emerald-500/10 text-emerald-700", badgeNight: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300", effDay: "text-emerald-600", effNight: "text-emerald-400", btnStyle: "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md hover:brightness-110", dotColor: "bg-emerald-500" },
+      { id: "nfl", league: "NFL FÚTBOL AMERICANO", title: "BLITZ-IA", desc: "EPA/Play, QB-Adj, Clima y Spreads.", mascot: "mascota-nfl.png", fallbackEmoji: "🏈", cta: "ENTRAR AL EMPARRILLADO", active: true, ambientRgb: "2, 132, 199", borderDay: "border-sky-600/50", borderNight: "border-sky-400/65", badgeDay: "border-sky-600/35 bg-sky-500/10 text-sky-700", badgeNight: "border-sky-400/50 bg-sky-500/15 text-sky-300", effDay: "text-sky-600", effNight: "text-sky-400", btnStyle: "bg-gradient-to-r from-sky-600 to-cyan-500 text-white shadow-md hover:brightness-110", dotColor: "bg-sky-500" },
+      { id: "mlb", league: "MLB BÉISBOL", title: "SLUGGER-IA", desc: "xERA, Platoon Splits, NRFI y Ponches.", mascot: "mascota-mlb.png", fallbackEmoji: "⚾", cta: "PRÓXIMAMENTE", active: false, ambientRgb: "217, 119, 6", borderDay: "border-amber-500/50", borderNight: "border-yellow-400/65", badgeDay: "border-amber-500/35 bg-amber-500/10 text-amber-800", badgeNight: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200", effDay: "text-amber-600", effNight: "text-yellow-300", btnStyle: "bg-amber-500/30 text-sub cursor-not-allowed", dotColor: "bg-amber-500" },
     ];
     let carouselIndex = 0;
 
@@ -673,52 +912,59 @@
       const c = SPORT_CARDS[carouselIndex];
       const wm = LEAGUE_WATERMARKS[c.id];
       const stats = c.active ? getSportRecordStats(c.id) : { loaded: true, eff: "--", total: "0", wins: "0", losses: "0" };
-      document.getElementById("hub-ia-accent").className = `${c.iaTextClass} transition-colors duration-300`;
-      document.getElementById("hub-ambient-glow").style.background = c.ambientBg;
+      const effClass = isNightMode ? c.effNight : c.effDay;
+      const badgeClass = isNightMode ? c.badgeNight : c.badgeDay;
+      const borderClass = isNightMode ? c.borderNight : c.borderDay;
+
+      document.getElementById("hub-ia-accent").className = `${effClass} transition-colors duration-300`;
+      document.getElementById("hub-ambient-glow").style.background = `radial-gradient(circle at 50% 45%, rgba(${c.ambientRgb}, ${isNightMode ? 0.16 : 0.08}) 0%, transparent 65%)`;
 
       const livePillHtml = c.active
-        ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3 py-1 mono text-[10px] sm:text-[11px] font-black tracking-wider text-emerald-300 uppercase backdrop-blur-sm">
-             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 live-dot-blink"></span>
+        ? `<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 mono text-[10px] sm:text-[11px] font-black tracking-wider ${isNightMode ? 'text-emerald-300' : 'text-emerald-700'} uppercase">
+             <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 live-dot-blink"></span>
              EN VIVO
            </span>`
-        : `<span class="inline-flex items-center gap-1.5 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3 py-1 mono text-[10px] sm:text-[11px] font-extrabold tracking-wider text-yellow-200 uppercase backdrop-blur-sm">
-             <span class="h-2 w-2 rounded-full bg-yellow-300"></span>
+        : `<span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 mono text-[10px] sm:text-[11px] font-extrabold tracking-wider ${isNightMode ? 'text-yellow-200' : 'text-amber-800'} uppercase">
+             <span class="h-2 w-2 rounded-full bg-amber-500"></span>
              PRONTO
            </span>`;
 
+      const winBoxClass = isNightMode ? "bg-emerald-950/55 border-emerald-400/35 text-emerald-300" : "bg-emerald-50 border-emerald-500/35 text-emerald-700";
+      const lossBoxClass = isNightMode ? "bg-rose-950/55 border-rose-400/35 text-rose-300" : "bg-rose-50 border-rose-500/35 text-rose-700";
+
       touchZone.innerHTML = `
-        <div style="background: ${c.cardBg}" class="relative overflow-hidden rounded-3xl border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
+        <div class="lmp-card relative overflow-hidden rounded-3xl border-2 ${borderClass} p-7 sm:p-9 transition-all duration-300">
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-            <img src="${wm.logo}" alt="" style="filter: ${wm.filter};" class="w-72 h-72 sm:w-80 sm:h-80 object-contain opacity-[0.15] blur-[1px] scale-110 select-none">
+            <img src="${wm.logo}" alt="" style="filter: ${wm.filter};" class="w-72 h-72 sm:w-80 sm:h-80 object-contain ${isNightMode ? 'opacity-[0.12]' : 'opacity-[0.07]'} scale-110 select-none">
           </div>
           <div class="relative z-10 text-center">
-            <span class="inline-block rounded-full border ${c.badgeStyle} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase backdrop-blur-sm">${c.league}</span>
+            <span class="inline-block rounded-full border ${badgeClass} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase">${c.league}</span>
             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
-              <h2 class="text-3xl sm:text-4xl font-black text-white drop-shadow">${c.title}</h2>
+              <h2 class="text-3xl sm:text-4xl font-black text-main">${c.title}</h2>
               ${livePillHtml}
             </div>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">${c.desc}</p>
+            <p class="text-xs sm:text-sm text-sub mt-1">${c.desc}</p>
           </div>
           <div class="relative z-10 my-6 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
             <div class="h-52 sm:h-60 flex items-center justify-center">
-              <img src="${c.mascot}" alt="${c.title}" class="h-full w-full object-contain ${c.mascotGlow} transition-transform duration-300 hover:scale-105" onerror="this.outerHTML='<div class=\'text-7xl\'>${c.fallbackEmoji}</div>'">
+              <img src="${c.mascot}" alt="${c.title}" class="h-full w-full object-contain transition-transform duration-300 hover:scale-105" onerror="this.outerHTML='<div class=\'text-7xl\'>${c.fallbackEmoji}</div>'">
             </div>
-            <div class="rounded-2xl bg-[#090f1d]/75 border border-white/10 p-2.5 grid grid-cols-2 gap-2.5 text-center backdrop-blur-md">
-              <div class="rounded-2xl bg-[#11192c]/95 border border-white/10 p-3">
-                <div class="mono text-[10px] font-bold text-slate-300 tracking-wider">EFECT.</div>
-                <div class="mono text-xl sm:text-2xl font-black ${c.effTextClass} mt-1">${stats.eff}</div>
+            <div class="lmp-subcard rounded-2xl p-2.5 grid grid-cols-2 gap-2.5 text-center">
+              <div class="lmp-card rounded-2xl p-3">
+                <div class="mono text-[10px] font-bold text-sub tracking-wider">EFECT.</div>
+                <div class="mono text-xl sm:text-2xl font-black ${effClass} mt-1">${stats.eff}</div>
               </div>
-              <div class="rounded-2xl bg-[#11192c]/95 border border-white/10 p-3">
-                <div class="mono text-[10px] font-bold text-slate-300 tracking-wider">JUEGOS</div>
-                <div class="mono text-xl sm:text-2xl font-black text-white mt-1">${stats.total}</div>
+              <div class="lmp-card rounded-2xl p-3">
+                <div class="mono text-[10px] font-bold text-sub tracking-wider">JUEGOS</div>
+                <div class="mono text-xl sm:text-2xl font-black text-main mt-1">${stats.total}</div>
               </div>
-              <div class="rounded-2xl bg-emerald-950/55 border border-emerald-400/35 p-3">
-                <div class="mono text-[10px] font-extrabold text-emerald-400 tracking-wider flex items-center justify-center gap-1">WIN <span>✅</span></div>
-                <div class="mono text-xl sm:text-2xl font-black text-emerald-300 mt-1">${stats.wins}</div>
+              <div class="rounded-2xl border ${winBoxClass} p-3">
+                <div class="mono text-[10px] font-extrabold tracking-wider flex items-center justify-center gap-1">WIN <span>✅</span></div>
+                <div class="mono text-xl sm:text-2xl font-black mt-1">${stats.wins}</div>
               </div>
-              <div class="rounded-2xl bg-rose-950/55 border border-rose-400/35 p-3">
-                <div class="mono text-[10px] font-extrabold text-rose-400 tracking-wider flex items-center justify-center gap-1">LOSS <span>❌</span></div>
-                <div class="mono text-xl sm:text-2xl font-black text-rose-300 mt-1">${stats.losses}</div>
+              <div class="rounded-2xl border ${lossBoxClass} p-3">
+                <div class="mono text-[10px] font-extrabold tracking-wider flex items-center justify-center gap-1">LOSS <span>❌</span></div>
+                <div class="mono text-xl sm:text-2xl font-black mt-1">${stats.losses}</div>
               </div>
             </div>
           </div>
@@ -727,7 +973,7 @@
           </button>
         </div>`;
       document.getElementById("carousel-dots").innerHTML = SPORT_CARDS.map((item, idx) =>
-        `<button onclick="goToSportCard(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${idx === carouselIndex ? `w-8 ${item.dotColor}` : 'w-2.5 bg-slate-600 hover:bg-slate-400'}"></button>`
+        `<button onclick="goToSportCard(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${idx === carouselIndex ? `w-8 ${item.dotColor}` : 'w-2.5 bg-slate-400/50 hover:bg-slate-400'}"></button>`
       ).join("");
     }
 
@@ -740,7 +986,7 @@
     async function enterSport(sport) {
       activeSport = sport;
       selectedFilter = "ALL";
-      document.body.className = `theme-${sport} min-h-screen antialiased`;
+      applyBodyClasses();
       document.getElementById("hub-screen").classList.add("hidden");
       document.getElementById("sport-workspace").classList.remove("hidden");
       document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
@@ -817,11 +1063,14 @@
 
     function switchTab(tab) {
       document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
-      document.querySelectorAll(".nav-pill").forEach(btn => { btn.classList.remove("lmp-pill-active"); btn.classList.add("text-slate-300"); });
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.remove("lmp-pill-active");
+        btn.classList.add("text-sub");
+      });
       document.getElementById(`view-${tab}`).classList.remove("hidden");
       const active = document.getElementById(`tab-${tab}`);
       active.classList.add("lmp-pill-active");
-      active.classList.remove("text-slate-300");
+      active.classList.remove("text-sub");
     }
 
     function getLogo(abbr) {
@@ -889,29 +1138,29 @@
     function renderParlayCardHtml(parlay, drawerId, isOrange) {
       if (!parlay) return "";
       const titleClass = isOrange ? "text-neon-orange" : "text-neon-bright";
-      const pillBg = isOrange ? "bg-[#ff6d00]" : "bg-neon-solid";
-      const hoverBorder = isOrange ? "hover:border-orange-400/50" : "hover:border-neon";
-      const badgeBg = isOrange ? "bg-orange-500/15 text-orange-300" : "bg-neon-soft text-neon-bright";
+      const pillBg = isOrange ? "bg-orange-600 text-white" : "bg-neon-solid text-on-accent";
+      const hoverBorder = isOrange ? "hover:border-orange-500/60" : "hover:border-neon";
+      const badgeBg = isOrange ? "bg-orange-500/15 text-neon-orange" : "bg-neon-soft text-neon-bright";
       return `
-        <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
+        <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
           <div class="flex items-center gap-3">
-            <span class="rounded-full ${pillBg} px-3 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wider">${parlay.count} PICKS</span>
+            <span class="rounded-full ${pillBg} px-3 py-0.5 text-[10px] font-black uppercase tracking-wider">${parlay.count} PICKS</span>
             <span class="text-xs sm:text-sm font-black tracking-wide ${titleClass} uppercase">${parlay.name}</span>
           </div>
           <div class="flex items-center gap-4">
-            <span class="mono text-xs text-slate-200">Prob. Combinada: <strong class="${titleClass}">${parlay.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${parlay.fair_american}</strong></span>
+            <span class="mono text-xs text-sub">Prob. Combinada: <strong class="${titleClass}">${parlay.combined_prob}%</strong> · Momio Justo: <strong class="text-main">${parlay.fair_american}</strong></span>
             <span id="${drawerId}-arrow" class="mono text-[11px] font-extrabold ${titleClass}">▾ DESPLEGAR</span>
           </div>
         </button>
-        <div id="${drawerId}-body" class="hidden border-t border-white/10 px-5 py-4 bg-[#0b1220] space-y-2.5">
+        <div id="${drawerId}-body" class="hidden border-t border-theme px-5 py-4 lmp-subcard space-y-2.5">
           ${parlay.legs.map((l, i) => `
-            <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#111b2e] ${hoverBorder} border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
+            <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl lmp-card ${hoverBorder} px-4 py-2.5 flex items-center justify-between gap-3 transition">
               <div class="flex items-center gap-3">
                 <span class="mono text-xs font-black ${titleClass}">#${i + 1}</span>
                 <img src="${l.home_logo}" class="h-6 w-6 object-contain">
-                <span class="text-xs font-black text-white">${l.matchup}</span>
+                <span class="text-xs font-black text-main">${l.matchup}</span>
                 <img src="${l.away_logo}" class="h-6 w-6 object-contain">
-                <span class="mono hidden sm:inline text-[10px] text-slate-400">${formatDayCompact(l.kickoff)}</span>
+                <span class="mono hidden sm:inline text-[10px] text-muted">${formatDayCompact(l.kickoff)}</span>
               </div>
               <div class="flex items-center gap-3">
                 <span class="text-xs font-black ${titleClass}">${l.pick_label}</span>
@@ -946,12 +1195,12 @@
       const daysMap = {};
       games.forEach(g => { const lbl = formatDayCompact(g.kickoff); daysMap[lbl] = (daysMap[lbl] || 0) + 1; });
       const prefix = activeSport === "nfl" ? `S${games[0].week}` : activeSport.toUpperCase();
-      let html = `<button onclick="setDayFilter('ALL')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedFilter === 'ALL' ? 'lmp-pill-active' : 'bg-[#11192b] border-white/10 text-slate-200 hover:border-neon'}">PRÓX ${prefix} · ${games.length}</button>`;
+      let html = `<button onclick="setDayFilter('ALL')" class="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedFilter === 'ALL' ? 'lmp-pill-active' : 'lmp-pill-idle'}">PRÓX ${prefix} · ${games.length}</button>`;
       Object.entries(daysMap).forEach(([day, count]) => {
         const active = selectedFilter === day;
-        html += `<button onclick="setDayFilter('${day}')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'bg-[#11192b] border-white/10 text-slate-200 hover:border-neon'}">${day} · ${count}</button>`;
+        html += `<button onclick="setDayFilter('${day}')" class="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'lmp-pill-idle'}">${day} · ${count}</button>`;
       });
-      html += `<button onclick="switchTab('auditoria')" class="rounded-full border border-white/10 bg-[#11192b] hover:border-neon px-3 py-1 text-[11px] font-extrabold text-slate-200 uppercase transition">AUDITORÍA POR JORNADA</button>`;
+      html += `<button onclick="switchTab('auditoria')" class="lmp-pill-idle rounded-full px-3 py-1 text-[11px] font-extrabold uppercase transition">AUDITORÍA POR JORNADA</button>`;
       container.innerHTML = html;
     }
 
@@ -964,28 +1213,28 @@
 
     function buildRankingRowHtml(g, isEliteRow = false) {
       const tag = activeSport === "nfl" ? `S${g.week}` : (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : formatDayCompact(g.kickoff));
-      const oddsBadge = g.best_pick.odds ? `<span class="mono text-[10px] text-slate-300">@${Number(g.best_pick.odds).toFixed(2)}</span>` : "";
+      const oddsBadge = g.best_pick.odds ? `<span class="mono text-[10px] text-sub">@${Number(g.best_pick.odds).toFixed(2)}</span>` : "";
       const wBadge = (activeSport === "nfl" && g.simulation?.weather)
-        ? `<span class="mono text-[10px] text-sky-300 ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
+        ? `<span class="mono text-[10px] text-neon ml-1">${formatNflWeatherVisual(g.simulation.weather).icon}</span>`
         : "";
       const isElite = (g.best_pick?.prob || 0) >= 63.0;
       const rowBg = (isEliteRow || isElite)
         ? "elite-hatch-card"
-        : "bg-[#131d31] hover:bg-[#18253e] border-white/5 hover:border-neon";
+        : "lmp-card hover:border-neon";
 
       return `
-        <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl ${rowBg} border px-4 py-3 flex items-center justify-between gap-3 transition">
+        <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl ${rowBg} px-4 py-3 flex items-center justify-between gap-3 transition">
           <div>
             <div class="flex items-center gap-2">
-              ${isElite ? '<span class="rounded bg-neon-solid px-1.5 py-0.5 mono text-[9px] font-black text-slate-950">ELITE</span>' : ''}
-              <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
+              ${isElite ? '<span class="rounded bg-emerald-600 px-1.5 py-0.5 mono text-[9px] font-black text-white">ELITE</span>' : ''}
+              <span class="text-xs sm:text-sm font-black text-main">${g.home_team} vs ${g.away_team}</span>
               <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
               ${wBadge}
             </div>
-            <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
+            <div class="text-[10px] font-semibold tracking-wider text-sub uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
           </div>
           <div class="text-right">
-            <div class="text-xs sm:text-sm font-black text-white">${g.best_pick.label} ${oddsBadge}</div>
+            <div class="text-xs sm:text-sm font-black text-main">${g.best_pick.label} ${oddsBadge}</div>
             <div class="mono text-xs font-extrabold text-neon-bright">${g.best_pick.prob}%</div>
           </div>
         </div>`;
@@ -1010,7 +1259,7 @@
       if (highConfList) {
         highConfList.innerHTML = highConfGames.length
           ? highConfGames.map(g => buildRankingRowHtml(g, true)).join("")
-          : `<div class="rounded-xl bg-[#0d1526] border border-white/10 px-4 py-3 text-xs text-slate-300">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 63%). Despliega la cartelera completa abajo.</div>`;
+          : `<div class="rounded-xl lmp-card px-4 py-3 text-xs text-sub">Ningún partido en este filtro alcanza el umbral de Alta Confianza (≥ 63%). Despliega la cartelera completa abajo.</div>`;
       }
 
       const rankList = document.getElementById("ranking-list");
@@ -1027,13 +1276,13 @@
         const tag = isNhl ? "NHL" : (isNba ? (g.competition === "EMIRATES NBA CUP" ? "NBA CUP" : "NBA") : `S${g.week}`);
         const projStr = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals} goles` : `${s.proj_home_score}-${s.proj_away_score} pts`;
         const lineStr = isNhl
-          ? `<span>Puck Line: <strong class="text-white">${g.home_team} ${s.market_puckline > 0 ? '+' + s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`
-          : `<span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+' + s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`;
-        const oddsTag = bp.odds ? `<span class="mono text-[11px] text-slate-300 ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
+          ? `<span>Puck Line: <strong class="text-main">${g.home_team} ${s.market_puckline > 0 ? '+' + s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-main">${s.prob_over}%</strong></span>`
+          : `<span>Spread: <strong class="text-main">${g.home_team} ${s.market_spread > 0 ? '+' + s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-main">${s.prob_over}%</strong></span>`;
+        const oddsTag = bp.odds ? `<span class="mono text-[11px] text-sub ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
         const isElite = (bp.prob || 0) >= 63.0;
 
         const nflWeatherBar = (isNfl && s.weather)
-          ? `<div class="mono rounded-lg bg-sky-500/10 border border-sky-400/25 px-3 py-1.5 text-[10px] font-bold text-sky-200 mb-2.5 flex items-center justify-between">
+          ? `<div class="mono rounded-lg bg-neon-soft border border-neon px-3 py-1.5 text-[10px] font-bold text-neon-bright mb-2.5 flex items-center justify-between">
                <span>${formatNflWeatherVisual(s.weather).badge}</span>
              </div>`
           : "";
@@ -1044,35 +1293,35 @@
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2.5">
                   <img src="${g.home_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
-                  <div><div class="text-sm font-black text-white leading-tight">${g.home_team}</div><div class="mono text-[10px] text-slate-300">LOCAL · ${s.prob_home_win}%</div></div>
+                  <div><div class="text-sm font-black text-main leading-tight">${g.home_team}</div><div class="mono text-[10px] text-sub">LOCAL · ${s.prob_home_win}%</div></div>
                 </div>
                 <div class="text-center">
                   <div class="mono text-[10px] font-extrabold text-neon">${tag}</div>
                   <div class="mx-auto mt-1 h-3.5 w-3.5 rounded-full border-2 border-neon"></div>
                 </div>
                 <div class="flex items-center gap-2.5 text-right">
-                  <div><div class="text-sm font-black text-white leading-tight">${g.away_team}</div><div class="mono text-[10px] text-slate-300">VISITA · ${s.prob_away_win}%</div></div>
+                  <div><div class="text-sm font-black text-main leading-tight">${g.away_team}</div><div class="mono text-[10px] text-sub">VISITA · ${s.prob_away_win}%</div></div>
                   <img src="${g.away_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                 </div>
               </div>
-              <div class="mono flex items-center justify-between text-[11px] text-slate-300 mb-2">
+              <div class="mono flex items-center justify-between text-[11px] text-sub mb-2">
                 <span>${formatDayCompact(g.kickoff)} · ${formatCDMX(g.kickoff)}</span>
-                <span>Proy <strong class="text-white">${projStr}</strong></span>
+                <span>Proy <strong class="text-main">${projStr}</strong></span>
               </div>
               ${nflWeatherBar}
-              <div class="mono rounded-lg bg-[#0b1220] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px] text-slate-200 mb-3">${lineStr}</div>
+              <div class="mono rounded-lg lmp-subcard px-3 py-2 flex items-center justify-between text-[11px] text-sub mb-3">${lineStr}</div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
                 <div class="mono flex items-center justify-between text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">
                   <span>${isElite ? '★ ALTA CONFIANZA (≥63%)' : 'PICK PRINCIPAL'}</span>
-                  <span class="text-slate-400">${s.odds_source || "MERCADO"}</span>
+                  <span class="text-muted">${s.odds_source || "MERCADO"}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="text-sm font-black text-white">${bp.label}${oddsTag}</span>
+                  <span class="text-sm font-black text-main">${bp.label}${oddsTag}</span>
                   <span class="mono text-base font-black text-neon-bright">${bp.prob}%</span>
                 </div>
               </div>
             </div>
-            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl border border-white/10 bg-[#121c30] hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ›</button>
+            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl lmp-subcard hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ›</button>
           </div>`;
       }).join("");
     }
@@ -1263,29 +1512,26 @@
       if (activeSport === "nba") {
         document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · DUELA DUNK-IA";
         arena.innerHTML = `
-          <div class="w-12 h-full bg-orange-600/30 border-r-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright -rotate-90">${home}</span></div>
+          <div class="w-12 h-full bg-orange-600/30 border-r-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-orange-300 -rotate-90">${home}</span></div>
           <div class="court-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
             <div class="absolute inset-y-0 left-1/2 w-[2px] bg-orange-400/50"></div>
             <div class="h-20 w-20 rounded-full border-2 border-orange-400/50"></div>
             <div class="h-7 w-7 rounded-full border border-orange-400/40 absolute"></div>
-
             <div class="absolute left-0 inset-y-3 w-28 rounded-r-full border-2 border-l-0 border-orange-400/45 pointer-events-none"></div>
             <div class="absolute left-0 top-1/2 -translate-y-1/2 h-16 w-20 bg-orange-500/20 border-2 border-l-0 border-orange-400/60"></div>
             <div class="absolute left-[72px] top-1/2 -translate-y-1/2 h-16 w-16 rounded-full border border-dashed border-orange-400/45"></div>
             <div class="absolute left-2 top-1/2 -translate-y-1/2 h-7 w-1 bg-white/80"></div>
             <div class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-orange-400"></div>
-
             <div class="absolute right-0 inset-y-3 w-28 rounded-l-full border-2 border-r-0 border-orange-400/45 pointer-events-none"></div>
             <div class="absolute right-0 top-1/2 -translate-y-1/2 h-16 w-20 bg-orange-500/20 border-2 border-r-0 border-orange-400/60"></div>
             <div class="absolute right-[72px] top-1/2 -translate-y-1/2 h-16 w-16 rounded-full border border-dashed border-orange-400/45"></div>
             <div class="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-1 bg-white/80"></div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-orange-400"></div>
-
             <div id="anim-puck" class="absolute z-20 transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
               <div class="h-8 w-8 rounded-full bg-orange-500 border-2 border-amber-200 shadow-[0_0_18px_#ff6d00] flex items-center justify-center text-sm">🏀</div>
             </div>
           </div>
-          <div class="w-12 h-full bg-amber-600/30 border-l-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright rotate-90">${away}</span></div>`;
+          <div class="w-12 h-full bg-amber-600/30 border-l-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-orange-300 rotate-90">${away}</span></div>`;
         steps = [
           `▸ Sincronizando temporadas 2025-26 + 2026-27 NBA & Emirates NBA Cup`,
           `▸ Rating Posesión por Posesión · ${home} (ORtg ${hObj.ortg} / DRtg ${hObj.drtg}) vs ${away} (ORtg ${aObj.ortg} / DRtg ${aObj.drtg})`,
@@ -1296,44 +1542,36 @@
       } else if (activeSport === "nhl") {
         document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · PISTA DE HIELO FROST-IA";
         arena.innerHTML = `
-          <div class="w-12 h-full bg-emerald-600/25 border-r-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright -rotate-90">${home}</span></div>
+          <div class="w-12 h-full bg-emerald-600/25 border-r-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-emerald-300 -rotate-90">${home}</span></div>
           <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
             <div class="absolute inset-y-0 left-1/2 w-[3px] bg-rose-500/70"></div>
-            <div class="h-20 w-20 rounded-full border-2 border-sky-400/45 flex items-center justify-center">
-              <div class="h-2 w-2 rounded-full bg-sky-400"></div>
-            </div>
-
+            <div class="h-20 w-20 rounded-full border-2 border-sky-400/45 flex items-center justify-center"><div class="h-2 w-2 rounded-full bg-sky-400"></div></div>
             <div class="absolute inset-y-0 left-[34%] w-[3px] bg-sky-500/65"></div>
             <div class="absolute inset-y-0 right-[34%] w-[3px] bg-sky-500/65"></div>
-
             <div class="absolute top-4 left-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
             <div class="absolute bottom-4 left-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
             <div class="absolute top-4 right-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
             <div class="absolute bottom-4 right-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
-
             <div class="absolute left-3 inset-y-0 w-[1.5px] bg-rose-500/45"></div>
             <div class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-5 rounded-r-full bg-sky-400/25 border border-rose-500/70"></div>
             <div class="absolute right-3 inset-y-0 w-[1.5px] bg-rose-500/45"></div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-5 rounded-l-full bg-sky-400/25 border border-rose-500/70"></div>
-
             <div id="anim-puck" class="absolute z-20 transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
-              <div class="h-5 w-9 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center">
-                <div class="h-1 w-5 rounded-full bg-emerald-400"></div>
-              </div>
+              <div class="h-5 w-9 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center"><div class="h-1 w-5 rounded-full bg-emerald-400"></div></div>
             </div>
           </div>
-          <div class="w-12 h-full bg-teal-600/25 border-l-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright rotate-90">${away}</span></div>`;
+          <div class="w-12 h-full bg-teal-600/25 border-l-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-emerald-300 rotate-90">${away}</span></div>`;
         steps = [
           `▸ Sincronizando temporadas 2025-26 + 2026-27 NHL`,
           `▸ Expected Goals (xG/J) · ${home} (${hObj.xgf_pg}/${hObj.xga_pg}) vs ${away} (${aObj.xgf_pg}/${aObj.xga_pg})`,
           `▸ Modelo de Porteros SV% · ${home} (${hObj.sv_pct}) vs ${away} (${aObj.sv_pct})`,
           `▸ Elo Dinámico NHL · ${hObj.elo} vs ${aObj.elo}`,
-          `▸ Ejecutando 25,000 simulaciones Poisson Modificado + Overtime/Shootout...`,
+          `▸ Ejecutando 25,000 simulaciones Gamma-Poisson + Overtime/Shootout...`,
         ];
       } else {
         document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · EMPARRILLADO BLITZ-IA";
         arena.innerHTML = `
-          <div class="w-14 h-full bg-sky-500/20 border-r-2 border-sky-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright -rotate-90">${home}</span></div>
+          <div class="w-14 h-full bg-sky-500/20 border-r-2 border-sky-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-sky-300 -rotate-90">${home}</span></div>
           <div class="gridiron-field relative flex-1 h-full flex flex-col justify-between py-2 px-3">
             <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 px-1"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
             <div class="relative flex-1 flex items-center justify-center">
@@ -1344,7 +1582,7 @@
             </div>
             <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 px-1"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
           </div>
-          <div class="w-14 h-full bg-cyan-500/20 border-l-2 border-sky-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright rotate-90">${away}</span></div>`;
+          <div class="w-14 h-full bg-cyan-500/20 border-l-2 border-sky-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-sky-300 rotate-90">${away}</span></div>`;
         steps = [
           `▸ Sincronizando temporadas 2025-26 + 2026-27 NFL`,
           `▸ Eficiencia EPA/Play · ${home} (${hObj.off_epa}) vs ${away} (${aObj.off_epa})`,
@@ -1412,22 +1650,22 @@
 
       if (isNba) {
         document.getElementById("rep-context-box").innerHTML = `
-          <div class="text-slate-200"><strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj} (-${sim.home_injury_pts} pts)</span> ${sim.home_b2b ? '<span class="text-rose-400 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
-          <div class="text-slate-200"><strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj} (-${sim.away_injury_pts} pts)</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
+          <div class="text-main"><strong>Bajas ${hObj.name}:</strong> <span class="text-sub">${hInj} (-${sim.home_injury_pts} pts)</span> ${sim.home_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
+          <div class="text-main"><strong>Bajas ${aObj.name}:</strong> <span class="text-sub">${aInj} (-${sim.away_injury_pts} pts)</span> ${sim.away_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
           <div class="text-neon"><strong>Pace & Eficiencia (100 Pos.):</strong> Pace Esperado ${sim.expected_pace} · ${home} (ORtg ${hObj.ortg} / DRtg ${hObj.drtg}) vs ${away} (ORtg ${aObj.ortg} / DRtg ${aObj.drtg})</div>`;
       } else if (isNhl) {
         document.getElementById("rep-context-box").innerHTML = `
-          <div class="text-slate-200"><strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-400 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
-          <div class="text-slate-200"><strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
+          <div class="text-main"><strong>Bajas ${hObj.name}:</strong> <span class="text-sub">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
+          <div class="text-main"><strong>Bajas ${aObj.name}:</strong> <span class="text-sub">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
           <div class="text-neon"><strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>`;
       } else {
         const wInfo = formatNflWeatherVisual(sim.weather);
         document.getElementById("rep-context-box").innerHTML = `
-          <div class="text-slate-200"><strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj} (-${sim.home_injury_pts} pts)</span></div>
-          <div class="text-slate-200"><strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj} (-${sim.away_injury_pts} pts)</span></div>
+          <div class="text-main"><strong>Bajas ${hObj.name}:</strong> <span class="text-sub">${hInj} (-${sim.home_injury_pts} pts)</span></div>
+          <div class="text-main"><strong>Bajas ${aObj.name}:</strong> <span class="text-sub">${aInj} (-${sim.away_injury_pts} pts)</span></div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="font-extrabold text-sky-400">Clima Estadio:</span>
-            <span class="mono rounded-lg bg-sky-500/15 border border-sky-400/35 px-2.5 py-1 text-[11px] font-bold text-sky-200">${wInfo.full}</span>
+            <span class="font-extrabold text-neon">Clima Estadio:</span>
+            <span class="mono rounded-lg bg-neon-soft border border-neon px-2.5 py-1 text-[11px] font-bold text-neon-bright">${wInfo.full}</span>
           </div>`;
       }
 
@@ -1437,8 +1675,8 @@
       document.getElementById("rep-markets-rows").innerHTML = markets.map((m, idx) => {
         if (m.prob > safestMarket.prob) safestMarket = m;
         const fairOdds = (100 / Math.max(m.prob, 1)).toFixed(2);
-        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/15 bg-[#121c30] hover:border-neon px-3.5 py-1 text-[11px] font-bold text-slate-200 transition">justa ${fairOdds}</button>`;
-        let subLine = `Cuota justa: <strong class="text-white">${fairOdds}</strong>`;
+        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="lmp-pill-idle mono rounded-full px-3.5 py-1 text-[11px] font-bold transition">justa ${fairOdds}</button>`;
+        let subLine = `Cuota justa: <strong class="text-main">${fairOdds}</strong>`;
 
         if (m.casinoOdds) {
           const ev = ((m.prob / 100) * m.casinoOdds - 1) * 100;
@@ -1446,18 +1684,18 @@
           subLine += ` · Mercado: <strong class="text-neon-bright">@${m.casinoOdds.toFixed(2)}</strong>`;
           if (ev >= 8.0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono elite-glow rounded-full px-3.5 py-1 text-[11px] font-black">ELITE BET (+${ev.toFixed(1)}% EV)</button>`;
           else if (ev > 0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-neon bg-neon-soft px-3.5 py-1 text-[11px] font-extrabold text-neon-bright">VALUE BET (+${ev.toFixed(1)}% EV)</button>`;
-          else badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/10 bg-[#121c30] px-3.5 py-1 text-[11px] font-bold text-slate-400">NO BET / PASAR (${ev.toFixed(1)}% EV)</button>`;
+          else badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="lmp-pill-idle mono rounded-full px-3.5 py-1 text-[11px] font-bold text-muted">NO BET / PASAR (${ev.toFixed(1)}% EV)</button>`;
         }
 
         return `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="sm:w-5/12">
-              <div class="text-xs sm:text-sm font-black text-white">${m.label}</div>
-              <div class="mono text-[11px] text-slate-300 mt-0.5">${subLine}</div>
+              <div class="text-xs sm:text-sm font-black text-main">${m.label}</div>
+              <div class="mono text-[11px] text-sub mt-0.5">${subLine}</div>
             </div>
             <div class="sm:w-4/12 flex items-center gap-3">
-              <div class="h-2 flex-1 rounded-full bg-slate-900 overflow-hidden"><div style="width: ${m.prob}%" class="h-full bg-neon-solid"></div></div>
-              <span class="mono w-14 text-right text-xs font-black text-white">${m.prob}%</span>
+              <div class="h-2 flex-1 rounded-full lmp-subcard overflow-hidden"><div style="width: ${m.prob}%" class="h-full bg-neon-solid"></div></div>
+              <span class="mono w-14 text-right text-xs font-black text-main">${m.prob}%</span>
             </div>
             <div class="sm:w-3/12 text-right">${badgeHtml}</div>
           </div>`;
@@ -1467,21 +1705,21 @@
       document.getElementById("rep-safest-card").innerHTML = `
         <div>
           <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">APUESTA MÁS SEGURA</div>
-          <div class="text-base font-black text-white">${safestMarket.label}</div>
-          <div class="mono text-[11px] text-slate-300 mt-1">Cuota mínima recomendada: @${safestFair}</div>
+          <div class="text-base font-black text-main">${safestMarket.label}</div>
+          <div class="mono text-[11px] text-sub mt-1">Cuota mínima recomendada: @${safestFair}</div>
         </div>
         <div class="mono text-2xl font-black text-neon-bright">${safestMarket.prob}%</div>`;
 
       document.getElementById("rep-best-ev-card").innerHTML = (bestEvMarket && bestEvMarket.ev > 0)
         ? `<div>
             <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">MEJOR VALOR EN EL MERCADO</div>
-            <div class="text-base font-black text-white">${bestEvMarket.label}</div>
-            <div class="mono text-[11px] text-slate-300 mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
+            <div class="text-base font-black text-main">${bestEvMarket.label}</div>
+            <div class="mono text-[11px] text-sub mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
           </div>
           <div class="mono text-2xl font-black text-neon-bright">+${bestEvMarket.ev.toFixed(1)}% EV</div>`
         : `<div>
-            <div class="mono text-[10px] font-extrabold text-amber-400 uppercase mb-1">DETECTA VALOR (+EV)</div>
-            <div class="text-xs text-slate-300 mt-1">Haz clic en cualquier botón de cuota arriba para comparar contra tu casino y detectar <strong class="text-neon">ELITE BET</strong> o <strong class="text-neon-bright">VALUE BET</strong>.</div>
+            <div class="mono text-[10px] font-extrabold text-neon-orange uppercase mb-1">DETECTA VALOR (+EV)</div>
+            <div class="text-xs text-sub mt-1">Haz clic en cualquier botón de cuota arriba para comparar contra tu casino y detectar <strong class="text-neon">ELITE BET</strong> o <strong class="text-neon-bright">VALUE BET</strong>.</div>
           </div>`;
 
       document.getElementById("rep-extra-notes").textContent = isNhl
@@ -1489,7 +1727,7 @@
         : (isNba ? `Total Proy: ${sim.proj_total} pts · Pace: ${sim.expected_pace}` : `Números Clave: 3 (${sim.key_numbers.margin_3_pct}%) · 7 (${sim.key_numbers.margin_7_pct}%)`);
 
       document.getElementById("rep-exact-scores").innerHTML = (sim.top_scores || []).map(sc =>
-        `<span class="mono rounded-lg border border-neon bg-[#121c30] px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-slate-300">(${sc.pct}%)</span></span>`
+        `<span class="mono rounded-lg border border-neon lmp-card px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-sub">(${sc.pct}%)</span></span>`
       ).join("");
     }
 
@@ -1506,38 +1744,38 @@
       if (!parlay) return "";
       const accentText = isOrange ? "text-neon-orange" : "text-neon-bright";
       const panelClass = isOrange ? "parlay-orange-panel" : "parlay-safe-panel";
-      const pillBg = isOrange ? "bg-[#ff6d00]" : "bg-neon-solid";
-      let statusBadge = `<span class="mono rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[11px] font-extrabold text-amber-300">PENDIENTE (${parlay.hits})</span>`;
-      if (parlay.status === "WIN") statusBadge = `<span class="mono rounded-full bg-emerald-500/20 border border-emerald-400/50 px-3 py-0.5 text-[11px] font-black text-emerald-400">PARLAY GANADO (${parlay.hits})</span>`;
-      else if (parlay.status === "LOSS") statusBadge = `<span class="mono rounded-full bg-rose-500/20 border border-rose-400/50 px-3 py-0.5 text-[11px] font-black text-rose-400">✕ PARLAY FALLADO (${parlay.hits})</span>`;
+      const pillBg = isOrange ? "bg-orange-600 text-white" : "bg-neon-solid text-on-accent";
+      let statusBadge = `<span class="mono rounded-full bg-amber-500/15 border border-amber-500/40 px-3 py-0.5 text-[11px] font-extrabold ${isNightMode ? 'text-amber-300' : 'text-amber-700'}">PENDIENTE (${parlay.hits})</span>`;
+      if (parlay.status === "WIN") statusBadge = `<span class="mono rounded-full bg-emerald-500/15 border border-emerald-500/50 px-3 py-0.5 text-[11px] font-black ${isNightMode ? 'text-emerald-400' : 'text-emerald-700'}">PARLAY GANADO (${parlay.hits})</span>`;
+      else if (parlay.status === "LOSS") statusBadge = `<span class="mono rounded-full bg-rose-500/15 border border-rose-500/50 px-3 py-0.5 text-[11px] font-black ${isNightMode ? 'text-rose-400' : 'text-rose-700'}">✕ PARLAY FALLADO (${parlay.hits})</span>`;
 
       return `
         <div class="${panelClass} rounded-2xl overflow-hidden">
-          <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
+          <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
             <div>
               <div class="flex items-center gap-2">
-                <span class="rounded-full ${pillBg} px-2.5 py-0.5 text-[10px] font-black text-slate-950 uppercase">${parlay.count} PICKS</span>
+                <span class="rounded-full ${pillBg} px-2.5 py-0.5 text-[10px] font-black uppercase">${parlay.count} PICKS</span>
                 <span class="text-xs font-black ${accentText} uppercase">${parlay.name}</span>
               </div>
-              <div class="mono text-[10px] text-slate-300 mt-1">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
+              <div class="mono text-[10px] text-sub mt-1">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
             </div>
             <div class="flex items-center gap-3">
               ${statusBadge}
               <span id="${drawerId}-arrow" class="mono text-[11px] font-extrabold ${accentText}">▾ DESPLEGAR</span>
             </div>
           </button>
-          <div id="${drawerId}-body" class="hidden border-t border-white/10 px-4 py-3 bg-[#0b1220] space-y-1.5">
+          <div id="${drawerId}-body" class="hidden border-t border-theme px-4 py-3 lmp-subcard space-y-1.5">
             ${parlay.legs.map(l => {
-              const legIcon = l.status === "WIN" ? `<span class="text-emerald-400 font-black">✓ ${l.final_score}</span>` : l.status === "LOSS" ? `<span class="text-rose-400 font-black">✕ ${l.final_score}</span>` : `<span class="text-slate-300">⏳</span>`;
+              const legIcon = l.status === "WIN" ? `<span class="${isNightMode ? 'text-emerald-400' : 'text-emerald-600'} font-black">✓ ${l.final_score}</span>` : l.status === "LOSS" ? `<span class="${isNightMode ? 'text-rose-400' : 'text-rose-600'} font-black">✕ ${l.final_score}</span>` : `<span class="text-sub">⏳</span>`;
               return `
-                <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, false)" class="cursor-pointer flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0 hover:bg-white/[0.03] px-1 rounded">
+                <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, false)" class="cursor-pointer flex items-center justify-between text-xs py-1.5 border-b border-theme last:border-0 hover:opacity-80 px-1 rounded">
                   <div class="flex items-center gap-2">
                     <img src="${l.home_logo}" class="h-4 w-4 object-contain">
-                    <span class="font-bold text-white">${l.matchup}</span>
-                    <span class="text-slate-400">·</span>
+                    <span class="font-bold text-main">${l.matchup}</span>
+                    <span class="text-muted">·</span>
                     <span class="font-extrabold ${accentText}">${l.pick_label}</span>
                   </div>
-                  <div class="mono text-[11px] flex items-center gap-2"><span class="text-slate-300">(${l.prob}%)</span>${legIcon}</div>
+                  <div class="mono text-[11px] flex items-center gap-2"><span class="text-sub">(${l.prob}%)</span>${legIcon}</div>
                 </div>`;
             }).join("")}
           </div>
@@ -1573,17 +1811,17 @@
         const finished = games.filter(g => g.status === "post").length;
         const pct = finished > 0 ? Math.round((wins / finished) * 100) : 0;
         const headerRight = finished > 0
-          ? `<span class="mono text-xs font-extrabold text-emerald-400">${wins}/${finished} acertados (${pct}%)</span>`
-          : `<span class="mono text-xs font-bold text-amber-400">${games.length} pronósticos listos</span>`;
+          ? `<span class="mono text-xs font-extrabold ${isNightMode ? 'text-emerald-400' : 'text-emerald-600'}">${wins}/${finished} acertados (${pct}%)</span>`
+          : `<span class="mono text-xs font-bold ${isNightMode ? 'text-amber-400' : 'text-amber-700'}">${games.length} pronósticos listos</span>`;
 
         const isOpen = idx === 0;
 
         return `
-          <div class="rounded-2xl border border-white/10 bg-[#0d1424]/70 overflow-hidden">
-            <button onclick="toggleAuditBlock(${idx})" class="w-full lmp-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
+          <div class="rounded-2xl lmp-panel overflow-hidden">
+            <button onclick="toggleAuditBlock(${idx})" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
               <div class="flex items-center gap-2.5">
-                <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-slate-950 uppercase">${title}</span>
-                <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-200">${tag}</span>
+                <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-on-accent uppercase">${title}</span>
+                <span class="mono rounded-full lmp-subcard px-3 py-0.5 text-[10px] font-bold text-sub">${tag}</span>
               </div>
               <div class="flex items-center gap-3">
                 ${headerRight}
@@ -1591,7 +1829,7 @@
               </div>
             </button>
 
-            <div id="audit-blk-body-${idx}" class="${isOpen ? "" : "hidden"} p-4 space-y-4 border-t border-white/10">
+            <div id="audit-blk-body-${idx}" class="${isOpen ? "" : "hidden"} p-4 space-y-4 border-t border-theme lmp-subcard">
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 ${renderParlayAuditTicket(parlays.confiable, false, `audit-parlay-conf-${idx}`)}
                 ${renderParlayAuditTicket(parlays.arriesgado, true, `audit-parlay-arr-${idx}`)}
@@ -1602,26 +1840,26 @@
                   const bp = g.best_pick;
                   const isElite = (bp?.prob || 0) >= 63.0;
                   const proj = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals}` : `${s.proj_home_score}-${s.proj_away_score}`;
-                  let cardSurface = isElite ? "elite-hatch-card" : "bg-[#101829] border-white/10";
-                  let stTag = `<span class="mono text-[11px] font-extrabold text-amber-400">PENDIENTE</span>`;
+                  let cardSurface = isElite ? "elite-hatch-card" : "lmp-card";
+                  let stTag = `<span class="mono text-[11px] font-extrabold ${isNightMode ? 'text-amber-400' : 'text-amber-700'}">PENDIENTE</span>`;
                   if (g.audit_status === "WIN") {
-                    if (!isElite) cardSurface = "bg-[#101829] border-emerald-500/45";
-                    stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`;
+                    if (!isElite) cardSurface = "lmp-card border-emerald-500/60";
+                    stTag = `<span class="mono text-[11px] font-extrabold ${isNightMode ? 'text-emerald-400' : 'text-emerald-600'}">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`;
                   } else if (g.audit_status === "LOSS") {
-                    if (!isElite) cardSurface = "bg-[#101829] border-rose-500/45";
-                    stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✕ FALLADO (${g.home_score}-${g.away_score})</span>`;
+                    if (!isElite) cardSurface = "lmp-card border-rose-500/60";
+                    stTag = `<span class="mono text-[11px] font-extrabold ${isNightMode ? 'text-rose-400' : 'text-rose-600'}">✕ FALLADO (${g.home_score}-${g.away_score})</span>`;
                   }
                   return `
                     <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl border ${cardSurface} p-4 hover:border-neon transition">
                       <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-300">LOCAL</div></div></div>
+                        <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-main">${g.home_team}</div><div class="mono text-[9px] text-sub">LOCAL</div></div></div>
                         <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
-                        <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-300">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
+                        <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-main">${g.away_team}</div><div class="mono text-[9px] text-sub">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
                       </div>
-                      <div class="mono flex justify-between text-[10px] text-slate-300 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
+                      <div class="mono flex justify-between text-[10px] text-sub mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
                       <div class="lmp-pick-box rounded-xl p-3">
-                        <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">${isElite ? '★ ELITE' : 'PICK'} (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
-                        <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
+                        <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">${isElite ? '★ ELITE' : 'PICK'} (${bp.prob}%)</span><span class="text-sub">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
+                        <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-main">${bp.label}</span>${stTag}</div>
                       </div>
                     </div>`;
                 }).join("")}
@@ -1634,10 +1872,10 @@
       document.getElementById("calibration-table").innerHTML = logs.map(l => `
         <tr>
           <td class="py-2.5 px-3 font-extrabold text-neon">${l.version}</td>
-          <td class="py-2.5 px-3 text-slate-200">${new Date(l.timestamp).toLocaleString("es-MX")}</td>
-          <td class="py-2.5 px-3 text-white">${Math.round(l.w_struct * 100)}%</td>
+          <td class="py-2.5 px-3 text-sub">${new Date(l.timestamp).toLocaleString("es-MX")}</td>
+          <td class="py-2.5 px-3 text-main">${Math.round(l.w_struct * 100)}%</td>
           <td class="py-2.5 px-3 text-neon-bright">${Math.round(l.w_ml * 100)}%</td>
-          <td class="py-2.5 px-3 font-bold text-white">${l.spread_mae}</td>
+          <td class="py-2.5 px-3 font-bold text-main">${l.spread_mae}</td>
         </tr>`).join("");
     }
 
@@ -1645,20 +1883,20 @@
       const data = sportData[activeSport];
       document.getElementById("news-list").innerHTML = (data.news || []).map(n => `
         <a href="${n.link}" target="_blank" class="lmp-card block rounded-2xl p-4">
-          <h3 class="text-sm font-black text-white mb-1">${n.headline}</h3>
-          <p class="text-xs text-slate-300 line-clamp-2">${n.description || ""}</p>
+          <h3 class="text-sm font-black text-main mb-1">${n.headline}</h3>
+          <p class="text-xs text-sub line-clamp-2">${n.description || ""}</p>
         </a>`).join("");
 
       const allInj = [];
       Object.entries(data.injuries || {}).forEach(([team, list]) => list.forEach(item => allInj.push({ team, ...item })));
       allInj.sort((a, b) => b.impact_pts - a.impact_pts);
       document.getElementById("injuries-list").innerHTML = allInj.slice(0, 40).map(i => `
-        <div class="rounded-xl bg-[#0c1322] border border-white/10 px-3 py-2.5 flex items-center justify-between">
+        <div class="rounded-xl lmp-subcard px-3 py-2.5 flex items-center justify-between">
           <div>
-            <div class="flex items-center gap-2"><span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span><span class="text-xs font-bold text-white">${i.player} (${i.pos})</span></div>
-            <span class="mono text-[10px] text-rose-400">${i.status}</span>
+            <div class="flex items-center gap-2"><span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span><span class="text-xs font-bold text-main">${i.player} (${i.pos})</span></div>
+            <span class="mono text-[10px] text-rose-500 font-semibold">${i.status}</span>
           </div>
-          <span class="mono text-xs font-extrabold text-rose-400">-${i.impact_pts}</span>
+          <span class="mono text-xs font-extrabold text-rose-500">-${i.impact_pts}</span>
         </div>`).join("");
     }
 
@@ -1670,45 +1908,45 @@
       if (activeSport === "nba") {
         head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">PF/J</th><th class="py-3.5 px-3 text-center">PC/J</th><th class="py-3.5 px-3 text-center">PACE</th><th class="py-3.5 px-3 text-center">ORtg</th><th class="py-3.5 px-3 text-center">DRtg</th><th class="py-3.5 px-3 text-center">NET RTG</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
         body.innerHTML = teams.map((t, idx) => `
-          <tr class="hover:bg-white/[0.04] transition">
-            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-300">${t.pace}</td>
+          <tr class="hover:opacity-85 transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-muted">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-main">${t.abbr}</span><span class="text-sub hidden sm:inline">${t.name}</span></div></td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.pf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.pa_pg}</span></td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.pace}</td>
             <td class="mono py-3 px-3 text-center font-bold text-neon">${t.ortg}</td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.drtg}</td>
-            <td class="mono py-3 px-3 text-center font-extrabold ${t.net_rtg >= 0 ? 'text-neon-bright' : 'text-rose-400'}">${t.net_rtg >= 0 ? '+' : ''}${t.net_rtg}</td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.drtg}</td>
+            <td class="mono py-3 px-3 text-center font-extrabold ${t.net_rtg >= 0 ? 'text-neon-bright' : 'text-rose-500'}">${t.net_rtg >= 0 ? '+' : ''}${t.net_rtg}</td>
             <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
-            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-main">${t.pyth_pct}%</td>
           </tr>`).join("");
       } else if (activeSport === "nhl") {
         head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">GF/J</th><th class="py-3.5 px-3 text-center">GC/J</th><th class="py-3.5 px-3 text-center">xGF/J</th><th class="py-3.5 px-3 text-center">SV%</th><th class="py-3.5 px-3 text-center">PP% / PK%</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
         body.innerHTML = teams.map((t, idx) => `
-          <tr class="hover:bg-white/[0.04] transition">
-            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.gf_pg}</span></td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.ga_pg}</span></td>
+          <tr class="hover:opacity-85 transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-muted">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-main">${t.abbr}</span><span class="text-sub hidden sm:inline">${t.name}</span></div></td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.gf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.ga_pg}</span></td>
             <td class="mono py-3 px-3 text-center font-bold text-neon">${t.xgf_pg}</td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.sv_pct}</td>
-            <td class="mono py-3 px-3 text-center text-slate-300">${t.pp_pct}% / ${t.pk_pct}%</td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.sv_pct}</td>
+            <td class="mono py-3 px-3 text-center text-sub">${t.pp_pct}% / ${t.pk_pct}%</td>
             <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
-            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-main">${t.pyth_pct}%</td>
           </tr>`).join("");
       } else {
         head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">PF/J</th><th class="py-3.5 px-3 text-center">PC/J</th><th class="py-3.5 px-3 text-center">OFF EPA</th><th class="py-3.5 px-3 text-center">DEF EPA</th><th class="py-3.5 px-3">QB TITULAR</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
         body.innerHTML = teams.map((t, idx) => `
-          <tr class="hover:bg-white/[0.04] transition">
-            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
-            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
-            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
-            <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
-            <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
-            <td class="py-3 px-3 text-xs font-semibold text-slate-200">${t.qb_name}</td>
+          <tr class="hover:opacity-85 transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-muted">${idx + 1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-main">${t.abbr}</span><span class="text-sub hidden sm:inline">${t.name}</span></div></td>
+            <td class="mono py-3 px-3 text-center font-bold text-sub">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.pf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold">${t.pa_pg}</span></td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-500'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-500'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-main">${t.qb_name}</td>
             <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
-            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-main">${t.pyth_pct}%</td>
           </tr>`).join("");
       }
     }
