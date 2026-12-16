@@ -252,10 +252,42 @@
       color: var(--pill-active-text);
     }
 
-    .lock-card { --lock-hex: #10b981; --lock-rgb: 16, 185, 129; background: linear-gradient(160deg, rgba(22, 30, 36, 0.96), rgba(15, 21, 26, 0.98)); backdrop-filter: blur(14px); border: 1.5px solid rgba(var(--lock-rgb), 0.55); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); transition: border-color 0.4s ease; }
-    .pin-key { background-color: rgba(30, 41, 49, 0.9); border: 1px solid rgba(var(--lock-rgb), 0.3); color: #f8fafc; transition: all 0.18s ease; }
-    .pin-key:hover { border-color: var(--lock-hex); background-color: rgba(var(--lock-rgb), 0.18); color: var(--lock-hex); }
-    .pin-key:active, .pin-key-flash { background-color: var(--lock-hex) !important; color: #030712 !important; transform: scale(0.95); }
+    /* ==================== PANTALLA DE ACCESO ADAPTATIVA (PIZARRA ARENA DÍA / NOCHE) ==================== */
+    .lock-screen-bg {
+      background-color: var(--bg-surface);
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(var(--accent-rgb), 0.10) 0%, transparent 60%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      transition: background-color 0.25s ease;
+    }
+
+    .lock-card {
+      --lock-hex: #059669;
+      --lock-rgb: 5, 150, 105;
+      background-color: var(--bg-card);
+      border: 1.5px solid rgba(var(--lock-rgb), 0.55);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.4s ease, background-color 0.25s ease;
+    }
+
+    .pin-key {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+    .pin-key:hover {
+      border-color: var(--lock-hex);
+      background-color: rgba(var(--lock-rgb), 0.14);
+      color: var(--lock-hex);
+    }
+    .pin-key:active, .pin-key-flash {
+      background-color: var(--lock-hex) !important;
+      color: #FFFFFF !important;
+      transform: scale(0.95);
+    }
 
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, #0a1816 75%); }
@@ -270,41 +302,45 @@
 </head>
 <body class="theme-nfl min-h-screen antialiased">
 
-  <!-- ==================== 1. PANTALLA DE ACCESO (4 MASCOTAS) ==================== -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#161E24]/95 backdrop-blur-md px-4">
+  <!-- ==================== 1. PANTALLA DE ACCESO (4 MASCOTAS · PIZARRA ARENA) ==================== -->
+  <div id="lock-screen" class="lock-screen-bg fixed inset-0 z-50 flex items-center justify-center px-4">
+    <div class="fixed top-4 right-4 z-50">
+      <button onclick="toggleThemeMode()" class="theme-toggle-btn lmp-pill-idle rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-sm transition">🌙 Noche</button>
+    </div>
+
     <div id="lock-card" class="lock-card w-full max-w-[430px] rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
-      <div id="lock-glow-orb" class="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full bg-emerald-500/20 blur-3xl transition-colors duration-500"></div>
-      <div id="lock-badge" class="mb-2 inline-block rounded-full border border-emerald-400/50 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase transition-colors duration-300">
+      <div id="lock-glow-orb" class="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full bg-emerald-500/15 blur-3xl transition-colors duration-500"></div>
+      <div id="lock-badge" class="mb-2 inline-block rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-700 uppercase transition-colors duration-300">
         LA MAÑA PICKS · MULTI-SPORT IA
       </div>
-      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">MODELOS CUANTITATIVOS</h1>
-      <p class="text-[11px] text-slate-300 mt-0.5 mb-4">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-main">MODELOS CUANTITATIVOS</h1>
+      <p class="text-[11px] text-sub mt-0.5 mb-4">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
 
       <div class="relative mx-auto mb-4 grid grid-cols-4 items-end gap-1 px-1">
         <div class="flex flex-col items-center">
-          <img src="mascota-nhl.png" alt="NHL" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(16,185,129,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏒</div>'">
-          <span class="mono text-[9px] font-extrabold text-emerald-400 mt-1">NHL</span>
+          <img src="mascota-nhl.png" alt="NHL" class="h-24 sm:h-28 w-full object-contain hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏒</div>'">
+          <span class="mono text-[9px] font-extrabold text-emerald-600 mt-1">NHL</span>
         </div>
         <div class="flex flex-col items-center">
-          <img src="mascota-nfl.png" alt="NFL" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(41,182,246,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏈</div>'">
-          <span class="mono text-[9px] font-extrabold text-sky-400 mt-1">NFL</span>
+          <img src="mascota-nfl.png" alt="NFL" class="h-24 sm:h-28 w-full object-contain hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏈</div>'">
+          <span class="mono text-[9px] font-extrabold text-sky-600 mt-1">NFL</span>
         </div>
         <div class="flex flex-col items-center">
-          <img src="mascota-nba.png" alt="NBA" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(255,109,0,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏀</div>'">
-          <span class="mono text-[9px] font-extrabold text-orange-400 mt-1">NBA</span>
+          <img src="mascota-nba.png" alt="NBA" class="h-24 sm:h-28 w-full object-contain hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏀</div>'">
+          <span class="mono text-[9px] font-extrabold text-orange-600 mt-1">NBA</span>
         </div>
         <div class="flex flex-col items-center">
-          <img src="mascota-mlb.png" alt="MLB" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(250,204,21,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>⚾</div>'">
-          <span class="mono text-[9px] font-extrabold text-yellow-300 mt-1">MLB</span>
+          <img src="mascota-mlb.png" alt="MLB" class="h-24 sm:h-28 w-full object-contain hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>⚾</div>'">
+          <span class="mono text-[9px] font-extrabold text-amber-600 mt-1">MLB</span>
         </div>
       </div>
 
-      <p class="text-[11px] font-bold tracking-widest text-slate-200 uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
+      <p class="text-[11px] font-bold tracking-widest text-sub uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
       <div id="pin-dots" class="mb-2 flex justify-center gap-3.5">
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
+        <span class="h-3 w-3 rounded-full lmp-subcard transition-all"></span>
+        <span class="h-3 w-3 rounded-full lmp-subcard transition-all"></span>
+        <span class="h-3 w-3 rounded-full lmp-subcard transition-all"></span>
+        <span class="h-3 w-3 rounded-full lmp-subcard transition-all"></span>
       </div>
       <p id="pin-error" class="h-4 text-[11px] font-extrabold tracking-wider text-rose-500 opacity-0 transition-opacity mb-2">CÓDIGO INCORRECTO</p>
 
@@ -318,9 +354,9 @@
         <button id="key-7" onclick="pressPin('7', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">7</button>
         <button id="key-8" onclick="pressPin('8', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">8</button>
         <button id="key-9" onclick="pressPin('9', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">9</button>
-        <button onclick="clearPin()" class="pin-key h-12 rounded-xl text-[11px] font-bold text-slate-400">BORRAR</button>
+        <button onclick="clearPin()" class="pin-key h-12 rounded-xl text-[11px] font-bold text-sub">BORRAR</button>
         <button id="key-0" onclick="pressPin('0', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">0</button>
-        <button id="key-enter" onclick="submitPinManual()" class="h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-[11px] font-extrabold text-emerald-300 transition-colors duration-300">ENTRAR</button>
+        <button id="key-enter" onclick="submitPinManual()" class="h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-[11px] font-extrabold text-emerald-700 transition-colors duration-300">ENTRAR</button>
       </div>
     </div>
   </div>
@@ -695,6 +731,9 @@
       isNightMode = !isNightMode;
       localStorage.setItem("lmp_theme_mode", isNightMode ? "night" : "day");
       applyBodyClasses();
+      if (!document.getElementById("lock-screen").classList.contains("hidden")) {
+        updatePinDots();
+      }
       if (!document.getElementById("hub-screen").classList.contains("hidden")) {
         renderCarouselCard();
       }
@@ -757,10 +796,10 @@
     })();
 
     const LOCK_THEMES = [
-      { hex: "#10b981", rgb: "16, 185, 129", badgeClass: "border-emerald-400/50 bg-emerald-500/10 text-emerald-400", orbClass: "bg-emerald-500/20", enterClass: "bg-emerald-500/20 border-emerald-400/50 text-emerald-300" },
-      { hex: "#29b6f6", rgb: "41, 182, 246", badgeClass: "border-sky-400/50 bg-sky-500/10 text-sky-400", orbClass: "bg-sky-500/20", enterClass: "bg-sky-500/20 border-sky-400/50 text-sky-300" },
-      { hex: "#ff6d00", rgb: "255, 109, 0", badgeClass: "border-orange-400/50 bg-orange-500/10 text-orange-400", orbClass: "bg-orange-500/20", enterClass: "bg-orange-500/20 border-orange-400/50 text-orange-300" },
-      { hex: "#facc15", rgb: "250, 204, 21", badgeClass: "border-yellow-400/50 bg-yellow-400/10 text-yellow-300", orbClass: "bg-yellow-400/20", enterClass: "bg-yellow-400/20 border-yellow-400/50 text-yellow-200" },
+      { hex: "#059669", rgb: "5, 150, 105", badgeClass: "border-emerald-500/40 bg-emerald-500/10 text-emerald-600", orbClass: "bg-emerald-500/15", enterClass: "bg-emerald-500/15 border-emerald-500/45 text-emerald-600" },
+      { hex: "#0284c7", rgb: "2, 132, 199", badgeClass: "border-sky-500/40 bg-sky-500/10 text-sky-600", orbClass: "bg-sky-500/15", enterClass: "bg-sky-500/15 border-sky-500/45 text-sky-600" },
+      { hex: "#ea580c", rgb: "234, 88, 12", badgeClass: "border-orange-500/40 bg-orange-500/10 text-orange-600", orbClass: "bg-orange-500/15", enterClass: "bg-orange-500/15 border-orange-500/45 text-orange-600" },
+      { hex: "#d97706", rgb: "217, 119, 6", badgeClass: "border-amber-500/40 bg-amber-500/10 text-amber-600", orbClass: "bg-amber-500/15", enterClass: "bg-amber-500/15 border-amber-500/45 text-amber-600" },
     ];
     let lockThemeIdx = 0;
 
@@ -791,7 +830,6 @@
       updatePinDots();
       if (currentPin.length === 4) {
         if (currentPin === ACCESS_PIN) {
-          sessionStorage.setItem("lmp_sports_auth", "1");
           setTimeout(openHub, 160);
         } else {
           const err = document.getElementById("pin-error");
@@ -804,7 +842,6 @@
     function clearPin() { currentPin = ""; updatePinDots(); }
     function submitPinManual() {
       if (currentPin === ACCESS_PIN) {
-        sessionStorage.setItem("lmp_sports_auth", "1");
         openHub();
       } else {
         const err = document.getElementById("pin-error");
@@ -819,17 +856,18 @@
       for (let i = 0; i < 4; i++) {
         if (i < currentPin.length) {
           dots[i].style.backgroundColor = t.hex;
-          dots[i].style.boxShadow = `0 0 12px ${t.hex}`;
+          dots[i].style.boxShadow = `0 0 10px ${t.hex}`;
           dots[i].style.borderColor = t.hex;
           dots[i].classList.add("scale-110");
         } else {
-          dots[i].style.backgroundColor = "#0f172a";
+          dots[i].style.backgroundColor = isNightMode ? "#172027" : "#F6F9F7";
           dots[i].style.boxShadow = "none";
-          dots[i].style.borderColor = "rgba(255,255,255,0.28)";
+          dots[i].style.borderColor = isNightMode ? "#2E3D49" : "#CBD5D0";
           dots[i].classList.remove("scale-110");
         }
       }
     }
+    updatePinDots();
 
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("lock-screen").classList.contains("hidden")) {
@@ -841,7 +879,13 @@
       }
     });
 
-    function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
+    function lockApp() {
+      currentPin = "";
+      updatePinDots();
+      document.getElementById("hub-screen").classList.add("hidden");
+      document.getElementById("sport-workspace").classList.add("hidden");
+      document.getElementById("lock-screen").classList.remove("hidden");
+    }
 
     const LEAGUE_WATERMARKS = {
       nhl: { logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png", filter: "sepia(1) hue-rotate(105deg) saturate(3.5)" },
@@ -885,7 +929,6 @@
       document.getElementById("hub-screen").classList.remove("hidden");
       renderCarouselCard();
     }
-    if (sessionStorage.getItem("lmp_sports_auth") === "1") openHub();
 
     function nextSportCard() { carouselIndex = (carouselIndex + 1) % SPORT_CARDS.length; renderCarouselCard(); }
     function prevSportCard() { carouselIndex = (carouselIndex - 1 + SPORT_CARDS.length) % SPORT_CARDS.length; renderCarouselCard(); }
@@ -1077,7 +1120,6 @@
       return `https://a.espncdn.com/i/teamlogos/nfl/500/${(mapNfl[abbr] || abbr).toLowerCase()}.png`;
     }
 
-    /* ==================== TIRA ÚLTIMOS 5 JUEGOS (ESTILO PREMIER LEAGUE) ==================== */
     function renderLast5Strip(homeAbbr, awayAbbr, homeList, awayList) {
       const hItems = Array.isArray(homeList) ? homeList.slice(-5) : [];
       const aItems = Array.isArray(awayList) ? awayList.slice(-5) : [];
