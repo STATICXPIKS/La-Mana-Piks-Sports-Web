@@ -252,7 +252,6 @@
       color: var(--pill-active-text);
     }
 
-    /* ==================== PANTALLA DE ACCESO ADAPTATIVA (PIZARRA ARENA DÍA / NOCHE) ==================== */
     .lock-screen-bg {
       background-color: var(--bg-surface);
       background-image:
@@ -613,13 +612,16 @@
       <section id="view-noticias" class="hidden space-y-5">
         <div class="lmp-panel rounded-2xl p-5">
           <h2 id="news-header-title" class="text-base font-black text-main uppercase">NOTICIAS Y ALERTAS EXTRA-CANCHA (ESPAÑOL)</h2>
-          <p class="text-xs text-sub mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
+          <p class="text-xs text-sub mt-0.5">Reporte oficial de lesionados con escudo de franquicia, avatar y titulares recientes.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 space-y-3" id="news-list"></div>
           <div class="lmp-card rounded-2xl p-4">
-            <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">BAJAS CLAVE DE LA JORNADA</h3>
-            <div id="injuries-list" class="space-y-2 max-h-[700px] overflow-y-auto pr-1"></div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="mono text-xs font-extrabold text-neon uppercase">BAJAS CLAVE DE LA JORNADA</h3>
+              <span class="mono text-[10px] text-muted">ESCUDO · JUGADOR · IMPACTO</span>
+            </div>
+            <div id="injuries-list" class="space-y-2.5 max-h-[720px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </section>
@@ -775,6 +777,18 @@
         badge: `${icon} ${label} · 🌡️ ${temp} · 💨 ${wind}`,
         full: `${icon} ${label} (${roof}) · 🌡️ ${temp} · 💨 Viento ${wind}`,
       };
+    }
+
+    function renderLockSealBadge(sim, compact = false) {
+      if (sim?.is_locked) {
+        const hashTxt = sim.lock_hash ? ` · #${sim.lock_hash}` : "";
+        const timeTxt = sim.locked_at ? ` · ${sim.locked_at}` : "";
+        if (compact) {
+          return `<span class="mono inline-flex items-center gap-1 rounded-md border border-emerald-500/45 bg-emerald-500/12 px-2 py-0.5 text-[9.5px] font-extrabold ${isNightMode ? 'text-emerald-300' : 'text-emerald-700'}" title="Pick inmutable sellado antes del juego">🔒 SELLADO${hashTxt}</span>`;
+        }
+        return `<span class="mono inline-flex items-center gap-1 rounded-md border border-emerald-500/45 bg-emerald-500/12 px-2 py-0.5 text-[9.5px] font-extrabold ${isNightMode ? 'text-emerald-300' : 'text-emerald-700'}" title="Pick inmutable sellado antes del inicio del juego">🔒 SELLADO${timeTxt}${hashTxt}</span>`;
+      }
+      return `<span class="mono inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[9.5px] font-bold ${isNightMode ? 'text-amber-300' : 'text-amber-700'}" title="Aún faltan más de 4h para el cierre">🔓 LÍNEA ABIERTA</span>`;
     }
 
     (async function prewarmEngines() {
@@ -1310,11 +1324,12 @@
       return `
         <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl ${rowBg} px-4 py-3 flex items-center justify-between gap-3 transition">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               ${isElite ? '<span class="rounded bg-emerald-600 px-1.5 py-0.5 mono text-[9px] font-black text-white">ELITE</span>' : ''}
               <span class="text-xs sm:text-sm font-black text-main">${g.home_team} vs ${g.away_team}</span>
               <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
               ${wBadge}
+              ${renderLockSealBadge(g.simulation, true)}
             </div>
             <div class="text-[10px] font-semibold tracking-wider text-sub uppercase mt-0.5">${g.best_pick.market} · MONTE CARLO 25,000 SIMULACIONES</div>
           </div>
@@ -1399,13 +1414,16 @@
               ${nflWeatherBar}
               <div class="mono rounded-lg lmp-subcard px-3 py-2 flex items-center justify-between text-[11px] text-sub mb-3">${lineStr}</div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
-                <div class="mono flex items-center justify-between text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">
+                <div class="mono flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1.5">
                   <span>${isElite ? '★ ALTA CONFIANZA (≥63%)' : 'PICK PRINCIPAL'}</span>
                   <span class="text-muted">${s.odds_source || "MERCADO"}</span>
                 </div>
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between mb-1.5">
                   <span class="text-sm font-black text-main">${bp.label}${oddsTag}</span>
                   <span class="mono text-base font-black text-neon-bright">${bp.prob}%</span>
+                </div>
+                <div class="pt-1.5 border-t border-theme/60 flex items-center justify-between">
+                  ${renderLockSealBadge(s, false)}
                 </div>
               </div>
             </div>
@@ -1540,8 +1558,13 @@
       const res = await fetch(url);
       const json = await res.json();
       const sim = json.simulation;
-      if (schedSim.weather && !customOdds) {
-        sim.weather = schedSim.weather;
+      if (!customOdds) {
+        if (schedSim.weather) sim.weather = schedSim.weather;
+        if (schedSim.is_locked) {
+          sim.is_locked = schedSim.is_locked;
+          sim.locked_at = schedSim.locked_at;
+          sim.lock_hash = schedSim.lock_hash;
+        }
       }
       const oddsSource = customOdds ? "Cuotas Personalizadas / Mercado" : (schedSim.odds_source || "Mercado");
 
@@ -1735,17 +1758,20 @@
 
       const hInj = sim.home_injuries_top?.length ? sim.home_injuries_top.join(", ") : "Sin bajas confirmadas";
       const aInj = sim.away_injuries_top?.length ? sim.away_injuries_top.join(", ") : "Sin bajas confirmadas";
+      const sealHtml = `<div class="pt-1">${renderLockSealBadge(sim, false)}</div>`;
 
       if (isNba) {
         document.getElementById("rep-context-box").innerHTML = `
           <div class="text-main"><strong>Bajas ${hObj.name}:</strong> <span class="text-sub">${hInj} (-${sim.home_injury_pts} pts)</span> ${sim.home_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
           <div class="text-main"><strong>Bajas ${aObj.name}:</strong> <span class="text-sub">${aInj} (-${sim.away_injury_pts} pts)</span> ${sim.away_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
-          <div class="text-neon"><strong>Pace & Eficiencia (100 Pos.):</strong> Pace Esperado ${sim.expected_pace} · ${home} (ORtg ${hObj.ortg} / DRtg ${hObj.drtg}) vs ${away} (ORtg ${aObj.ortg} / DRtg ${aObj.drtg})</div>`;
+          <div class="text-neon"><strong>Pace & Eficiencia (100 Pos.):</strong> Pace Esperado ${sim.expected_pace} · ${home} (ORtg ${hObj.ortg} / DRtg ${hObj.drtg}) vs ${away} (ORtg ${aObj.ortg} / DRtg ${aObj.drtg})</div>
+          ${sealHtml}`;
       } else if (isNhl) {
         document.getElementById("rep-context-box").innerHTML = `
           <div class="text-main"><strong>Bajas ${hObj.name}:</strong> <span class="text-sub">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
           <div class="text-main"><strong>Bajas ${aObj.name}:</strong> <span class="text-sub">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-500 font-bold">(Back-to-Back hoy)</span>' : ''}</div>
-          <div class="text-neon"><strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>`;
+          <div class="text-neon"><strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>
+          ${sealHtml}`;
       } else {
         const wInfo = formatNflWeatherVisual(sim.weather);
         document.getElementById("rep-context-box").innerHTML = `
@@ -1754,6 +1780,7 @@
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <span class="font-extrabold text-neon">Clima Estadio:</span>
             <span class="mono rounded-lg bg-neon-soft border border-neon px-2.5 py-1 text-[11px] font-bold text-neon-bright">${wInfo.full}</span>
+            ${renderLockSealBadge(sim, false)}
           </div>`;
       }
 
@@ -1947,7 +1974,8 @@
                       <div class="mono flex justify-between text-[10px] text-sub mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
                       <div class="lmp-pick-box rounded-xl p-3">
                         <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">${isElite ? '★ ELITE' : 'PICK'} (${bp.prob}%)</span><span class="text-sub">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
-                        <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-main">${bp.label}</span>${stTag}</div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5"><span class="text-xs font-black text-main">${bp.label}</span>${stTag}</div>
+                        <div class="pt-1.5 border-t border-theme/60">${renderLockSealBadge(s, false)}</div>
                       </div>
                     </div>`;
                 }).join("")}
@@ -1967,25 +1995,130 @@
         </tr>`).join("");
     }
 
+    /* ==================== AVATAR DE JUGADOR + ESCUDO DE FRANQUICIA EN NOTICIAS Y BAJAS ==================== */
+    function detectTeamAbbrFromText(text, teamsList) {
+      if (!text || !teamsList?.length) return null;
+      const low = text.toLowerCase();
+      for (const t of teamsList) {
+        const parts = t.name.toLowerCase().split(" ");
+        const nickname = parts[parts.length - 1];
+        if (nickname && nickname.length >= 4 && low.includes(nickname)) return t.abbr;
+        if (low.includes(t.name.toLowerCase())) return t.abbr;
+      }
+      const aliases = {
+        bucs: "TB", buccaneers: "TB", niners: "SF", "49ers": "SF", pats: "NE",
+        cards: "ARI", jags: "JAX", phins: "MIA", hawks: "SEA", wolves: "MIN",
+        mavs: "DAL", cavs: "CLE", sixers: "PHI", "76ers": "PHI", knicks: "NYK",
+        blazers: "POR", clips: "LAC", lakers: "LAL", dubs: "GSW", warriors: "GSW",
+        bolts: "TBL", leafs: "TOR", habs: "MTL", caps: "WSH", avs: "COL",
+        isles: "NYI", rags: "NYR", pens: "PIT", canes: "CAR", preds: "NSH",
+      };
+      for (const [alias, abbr] of Object.entries(aliases)) {
+        if (new RegExp(`\\b${alias}\\b`, "i").test(low) && teamsList.some(t => t.abbr === abbr)) {
+          return abbr;
+        }
+      }
+      return null;
+    }
+
+    function buildPlayerHelmetAvatar(playerName, teamAbbr) {
+      const initials = (playerName || "JG")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join("");
+
+      const palettes = [
+        ["#0284c7", "#0f172a"], ["#059669", "#064e3b"], ["#ea580c", "#431407"],
+        ["#dc2626", "#450a0a"], ["#7c3aed", "#2e1065"], ["#d97706", "#451a03"],
+        ["#0d9488", "#134e4a"], ["#2563eb", "#1e3a8a"]
+      ];
+      let hash = 0;
+      for (let i = 0; i < (teamAbbr || "LM").length; i++) {
+        hash = teamAbbr.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const [c1, c2] = palettes[Math.abs(hash) % palettes.length];
+      const logoUrl = getLogo(teamAbbr);
+
+      return `
+        <div class="relative h-12 w-12 shrink-0 flex items-center justify-center">
+          <div class="h-11 w-11 rounded-full flex flex-col items-center justify-center text-white shadow-sm border-2 border-white/70 overflow-hidden" style="background: linear-gradient(135deg, ${c1}, ${c2});">
+            <svg viewBox="0 0 36 36" class="w-8 h-8 opacity-90" fill="none">
+              <circle cx="18" cy="12" r="6.5" fill="rgba(255,255,255,0.9)"/>
+              <path d="M7 31c1.2-6 5.5-9.5 11-9.5s9.8 3.5 11 9.5" fill="rgba(255,255,255,0.85)"/>
+            </svg>
+            <span class="mono absolute bottom-0.5 text-[8.5px] font-black tracking-tighter text-white drop-shadow">${initials}</span>
+          </div>
+          <div class="absolute -bottom-1 -right-1 h-6 w-6 rounded-full lmp-card border border-theme p-0.5 flex items-center justify-center shadow">
+            <img src="${logoUrl}" alt="${teamAbbr}" class="h-full w-full object-contain" onerror="this.style.display='none'">
+          </div>
+        </div>`;
+    }
+
     function renderNewsAndInjuries() {
       const data = sportData[activeSport];
-      document.getElementById("news-list").innerHTML = (data.news || []).map(n => `
-        <a href="${n.link}" target="_blank" class="lmp-card block rounded-2xl p-4">
-          <h3 class="text-sm font-black text-main mb-1">${n.headline}</h3>
-          <p class="text-xs text-sub line-clamp-2">${n.description || ""}</p>
-        </a>`).join("");
+      const teams = data.teams || [];
+      const teamNameMap = {};
+      teams.forEach(t => { teamNameMap[t.abbr] = t.name; });
+
+      document.getElementById("news-list").innerHTML = (data.news || []).map(n => {
+        const detectedAbbr = detectTeamAbbrFromText(`${n.headline || ""} ${n.description || ""}`, teams);
+        const logoHtml = detectedAbbr
+          ? `<div class="h-12 w-12 shrink-0 rounded-2xl lmp-subcard border border-theme p-2 flex items-center justify-center">
+               <img src="${getLogo(detectedAbbr)}" alt="${detectedAbbr}" class="h-full w-full object-contain" onerror="this.style.display='none'">
+             </div>`
+          : "";
+        const teamPill = detectedAbbr
+          ? `<span class="mono inline-block rounded bg-neon-soft border border-neon px-2 py-0.5 text-[9.5px] font-extrabold text-neon uppercase mb-1">${detectedAbbr} · ${teamNameMap[detectedAbbr] || ""}</span>`
+          : "";
+
+        return `
+          <a href="${n.link}" target="_blank" class="lmp-card flex items-start gap-3.5 rounded-2xl p-4">
+            ${logoHtml}
+            <div class="min-w-0 flex-1">
+              ${teamPill}
+              <h3 class="text-sm font-black text-main mb-1">${n.headline}</h3>
+              <p class="text-xs text-sub line-clamp-2">${n.description || ""}</p>
+            </div>
+          </a>`;
+      }).join("");
 
       const allInj = [];
       Object.entries(data.injuries || {}).forEach(([team, list]) => list.forEach(item => allInj.push({ team, ...item })));
       allInj.sort((a, b) => b.impact_pts - a.impact_pts);
-      document.getElementById("injuries-list").innerHTML = allInj.slice(0, 40).map(i => `
-        <div class="rounded-xl lmp-subcard px-3 py-2.5 flex items-center justify-between">
-          <div>
-            <div class="flex items-center gap-2"><span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span><span class="text-xs font-bold text-main">${i.player} (${i.pos})</span></div>
-            <span class="mono text-[10px] text-rose-500 font-semibold">${i.status}</span>
-          </div>
-          <span class="mono text-xs font-extrabold text-rose-500">-${i.impact_pts}</span>
-        </div>`).join("");
+
+      document.getElementById("injuries-list").innerHTML = allInj.length
+        ? allInj.slice(0, 45).map(i => {
+            const fullTeam = teamNameMap[i.team] || i.team;
+            const stLow = (i.status || "").toLowerCase();
+            const statusColor = stLow.includes("out")
+              ? "text-rose-500"
+              : (stLow.includes("doubtful") ? "text-orange-500" : "text-amber-600");
+            const chronicBadge = i.chronic
+              ? `<span class="mono rounded bg-slate-500/15 px-1.5 py-0.5 text-[9px] font-bold text-sub">CRÓNICA</span>`
+              : "";
+
+            return `
+              <div class="rounded-xl lmp-subcard border border-theme px-3 py-2.5 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${buildPlayerHelmetAvatar(i.player, i.team)}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-black text-neon">${i.team}</span>
+                      <span class="text-[10px] font-semibold text-sub truncate">${fullTeam}</span>
+                    </div>
+                    <div class="text-xs font-black text-main truncate mt-0.5">${i.player} <span class="mono text-[10px] font-bold text-sub">(${i.pos || "JUG"})</span></div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span class="mono text-[10px] ${statusColor} font-extrabold">${i.status}</span>
+                      ${chronicBadge}
+                    </div>
+                  </div>
+                </div>
+                <span class="mono shrink-0 text-xs font-black text-rose-500">-${i.impact_pts}</span>
+              </div>`;
+          }).join("")
+        : `<div class="rounded-xl lmp-subcard p-4 text-xs text-sub text-center">Sin reportes de lesiones activos en esta jornada.</div>`;
     }
 
     function renderTeamsTable() {
