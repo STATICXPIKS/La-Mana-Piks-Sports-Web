@@ -7,7 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==================== PALETA PIZARRA ARENA · MODO DÍA (POR DEFECTO) ==================== */
     :root {
       --bg-surface: #EEF2F0;
       --bg-card: #FFFFFF;
@@ -58,7 +57,6 @@
       --accent-grad-2: #f97316;
     }
 
-    /* ==================== PALETA PIZARRA OSCURO · MODO NOCHE (.theme-night) ==================== */
     body.theme-night {
       --bg-surface: #161E24;
       --bg-card: #1E2931;
@@ -109,7 +107,6 @@
       --accent-grad-2: #ff9100;
     }
 
-    /* ==================== COMPONENTES ADAPTATIVOS ==================== */
     body {
       background-color: var(--bg-surface);
       background-image:
@@ -255,13 +252,11 @@
       color: var(--pill-active-text);
     }
 
-    /* Pantalla de bloqueo conserva contraste nocturno limpio */
     .lock-card { --lock-hex: #10b981; --lock-rgb: 16, 185, 129; background: linear-gradient(160deg, rgba(22, 30, 36, 0.96), rgba(15, 21, 26, 0.98)); backdrop-filter: blur(14px); border: 1.5px solid rgba(var(--lock-rgb), 0.55); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); transition: border-color 0.4s ease; }
     .pin-key { background-color: rgba(30, 41, 49, 0.9); border: 1px solid rgba(var(--lock-rgb), 0.3); color: #f8fafc; transition: all 0.18s ease; }
     .pin-key:hover { border-color: var(--lock-hex); background-color: rgba(var(--lock-rgb), 0.18); color: var(--lock-hex); }
     .pin-key:active, .pin-key-flash { background-color: var(--lock-hex) !important; color: #030712 !important; transform: scale(0.95); }
 
-    /* Canchas animación */
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, #0a1816 75%); }
     .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.16) 0%, #1a110a 75%); }
@@ -550,7 +545,7 @@
         <button onclick="runCustomSimulation()" id="btn-run-sim" class="lmp-btn-primary w-full rounded-2xl py-4 text-xs sm:text-sm font-black uppercase tracking-wider transition">EJECUTAR SIMULACIÓN MONTE CARLO</button>
       </section>
 
-      <!-- TAB 3: AUDITORÍA (FECHAS Y PARLAYS DESPLEGABLES) -->
+      <!-- TAB 3: AUDITORÍA -->
       <section id="view-auditoria" class="hidden space-y-5">
         <div class="lmp-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div id="audit-calibration-summary" class="mono text-xs text-main font-semibold"></div>
@@ -684,7 +679,6 @@
     let currentReportContext = null;
     let animTimer = null;
 
-    /* ==================== GESTIÓN DE MODO DÍA (PIZARRA ARENA) / MODO NOCHE ==================== */
     let isNightMode = localStorage.getItem("lmp_theme_mode") === "night";
 
     function applyBodyClasses() {
@@ -1083,6 +1077,55 @@
       return `https://a.espncdn.com/i/teamlogos/nfl/500/${(mapNfl[abbr] || abbr).toLowerCase()}.png`;
     }
 
+    /* ==================== TIRA ÚLTIMOS 5 JUEGOS (ESTILO PREMIER LEAGUE) ==================== */
+    function renderLast5Strip(homeAbbr, awayAbbr, homeList, awayList) {
+      const hItems = Array.isArray(homeList) ? homeList.slice(-5) : [];
+      const aItems = Array.isArray(awayList) ? awayList.slice(-5) : [];
+      if (!hItems.length && !aItems.length) return "";
+
+      const badgeStyle = (res) => {
+        if (res === "W") {
+          return isNightMode
+            ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/45"
+            : "bg-emerald-100/90 text-emerald-800 border-emerald-400/60";
+        }
+        if (res === "L") {
+          return isNightMode
+            ? "bg-rose-500/20 text-rose-300 border-rose-400/45"
+            : "bg-rose-100/90 text-rose-800 border-rose-400/60";
+        }
+        return isNightMode
+          ? "bg-amber-500/20 text-amber-300 border-amber-400/45"
+          : "bg-amber-100/90 text-amber-800 border-amber-400/60";
+      };
+
+      const renderMiniGroup = (items) => {
+        if (!items.length) return `<span class="mono text-[9px] text-muted">Sin datos</span>`;
+        return items.map(it => `
+          <div class="flex flex-col items-center gap-1 min-w-0" title="vs ${it.opp} (${it.score})">
+            <img src="${getLogo(it.opp)}" alt="${it.opp}" class="h-4 w-4 object-contain" onerror="this.style.display='none'">
+            <span class="mono rounded-full border px-1.5 py-[1px] text-[8.5px] font-extrabold leading-tight tracking-tight ${badgeStyle(it.res)}">${it.score}</span>
+          </div>
+        `).join("");
+      };
+
+      return `
+        <div class="mb-2.5 pt-1 border-t border-theme/70">
+          <div class="mono flex items-center justify-between text-[9px] font-extrabold tracking-wider text-muted uppercase mb-1.5">
+            <span>ÚLTIMOS 5 · ${homeAbbr}</span>
+            <span>ÚLTIMOS 5 · ${awayAbbr}</span>
+          </div>
+          <div class="grid grid-cols-2 items-center gap-2">
+            <div class="flex items-center justify-between gap-1 pr-1.5 border-r border-theme">
+              ${renderMiniGroup(hItems)}
+            </div>
+            <div class="flex items-center justify-between gap-1 pl-1.5">
+              ${renderMiniGroup(aItems)}
+            </div>
+          </div>
+        </div>`;
+    }
+
     function formatCDMX(isoStr) {
       try { return new Date(isoStr).toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: true }) + " CDMX"; } catch { return ""; }
     }
@@ -1281,6 +1324,8 @@
         const oddsTag = bp.odds ? `<span class="mono text-[11px] text-sub ml-1">@${Number(bp.odds).toFixed(2)}</span>` : "";
         const isElite = (bp.prob || 0) >= 63.0;
 
+        const last5Block = renderLast5Strip(g.home_team, g.away_team, s.home_last5, s.away_last5);
+
         const nflWeatherBar = (isNfl && s.weather)
           ? `<div class="mono rounded-lg bg-neon-soft border border-neon px-3 py-1.5 text-[10px] font-bold text-neon-bright mb-2.5 flex items-center justify-between">
                <span>${formatNflWeatherVisual(s.weather).badge}</span>
@@ -1290,7 +1335,7 @@
         return `
           <div class="${isElite ? 'elite-hatch-card' : 'lmp-card'} rounded-2xl p-4 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2.5">
                   <img src="${g.home_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                   <div><div class="text-sm font-black text-main leading-tight">${g.home_team}</div><div class="mono text-[10px] text-sub">LOCAL · ${s.prob_home_win}%</div></div>
@@ -1304,6 +1349,7 @@
                   <img src="${g.away_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                 </div>
               </div>
+              ${last5Block}
               <div class="mono flex items-center justify-between text-[11px] text-sub mb-2">
                 <span>${formatDayCompact(g.kickoff)} · ${formatCDMX(g.kickoff)}</span>
                 <span>Proy <strong class="text-main">${projStr}</strong></span>
