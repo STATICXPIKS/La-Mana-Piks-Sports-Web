@@ -612,6 +612,19 @@
         </div>
 
         <div id="audit-blocks-container" class="space-y-4"></div>
+        <div id="audit-props-panel" class="hidden rounded-2xl lmp-panel overflow-hidden border border-neon">
+          <button onclick="toggleParlayDrawer('drawer-audit-props')" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
+            <div class="flex items-center gap-2.5">
+              <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-on-accent uppercase">AUDITORÍA PROPS</span>
+              <span class="mono rounded-full lmp-subcard px-3 py-0.5 text-[10px] font-bold text-sub">TOP 3 DIARIO INDEPENDIENTE</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="audit-props-record-lbl" class="mono text-xs font-extrabold text-neon-bright"></span>
+              <span id="drawer-audit-props-arrow" class="mono text-[11px] font-extrabold text-neon-bright">▾ DESPLEGAR</span>
+            </div>
+          </button>
+          <div id="drawer-audit-props-body" class="hidden p-4 space-y-3 border-t border-theme lmp-subcard"></div>
+        </div>
 
         <div class="lmp-panel rounded-2xl p-5">
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
@@ -1522,7 +1535,7 @@
               </div>
             </div>
             <div class="space-y-2">
-              <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl lmp-subcard hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ›</button>
+              <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl lmp-subcard hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR JUEGO ›</button>
               ${propsBtnHtml}
             </div>
           </div>`;
@@ -1635,17 +1648,24 @@
 
       document.getElementById("anim-header-label").textContent = "ANALIZANDO PROPS EN TIEMPO REAL · PISTA FROST-IA";
       arena.innerHTML = `
-        <div class="w-12 h-full bg-emerald-600/25 border-r-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-emerald-300 -rotate-90">${home}</span></div>
+        <div class="w-20 h-full bg-emerald-600/20 border-r border-emerald-400/40 flex flex-col items-center justify-center gap-1.5 z-10 p-2">
+          <img src="${getLogo(home)}" class="h-11 w-11 object-contain drop-shadow">
+          <span class="mono text-[10px] font-black text-emerald-300">${home}</span>
+        </div>
         <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
-          <div class="absolute inset-y-0 left-1/2 w-[3px] bg-rose-500/70"></div>
-          <div class="h-20 w-20 rounded-full border-2 border-sky-400/45 flex items-center justify-center"><div class="h-2 w-2 rounded-full bg-sky-400"></div></div>
-          <div class="absolute inset-y-0 left-[34%] w-[3px] bg-sky-500/65"></div>
-          <div class="absolute inset-y-0 right-[34%] w-[3px] bg-sky-500/65"></div>
-          <div id="anim-puck" class="absolute z-20 transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
-            <div class="h-5 w-9 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center"><div class="h-1 w-5 rounded-full bg-emerald-400"></div></div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-rose-500/50"></div>
+          <div class="absolute right-6 top-1/2 -translate-y-1/2 h-24 w-12 rounded-l-xl border-2 border-r-0 border-white/75 bg-white/10 flex flex-col justify-between p-1">
+            <div class="h-full w-full border border-dashed border-white/30 rounded-l-lg"></div>
+          </div>
+          <div id="anim-puck" class="relative z-20 transition-all duration-500 ease-out flex items-center" style="transform: translateX(-90px);">
+            <div class="h-1.5 w-14 rounded-full bg-gradient-to-r from-transparent to-emerald-400/80 -mr-2"></div>
+            <div class="h-6 w-6 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_20px_#10b981]"></div>
           </div>
         </div>
-        <div class="w-12 h-full bg-teal-600/25 border-l-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-emerald-300 rotate-90">${away}</span></div>`;
+        <div class="w-20 h-full bg-teal-600/20 border-l border-emerald-400/40 flex flex-col items-center justify-center gap-1.5 z-10 p-2">
+          <img src="${getLogo(away)}" class="h-11 w-11 object-contain drop-shadow">
+          <span class="mono text-[10px] font-black text-emerald-300">${away}</span>
+        </div>`;
 
       const steps = [
         `▸ Escaneando líderes de Tiros a Puerta (SOG), Puntos (PTS) y Goles (G) de ${home} y ${away}`,
@@ -2342,6 +2362,45 @@
           <td class="py-2.5 px-3 text-neon-bright">${Math.round(l.w_ml * 100)}%</td>
           <td class="py-2.5 px-3 font-bold text-main">${l.spread_mae}</td>
         </tr>`).join("");
+      const auditPropsPanel = document.getElementById("audit-props-panel");
+      const auditPropsBody = document.getElementById("drawer-audit-props-body");
+      const auditPropsRec = document.getElementById("audit-props-record-lbl");
+      if (auditPropsPanel && auditPropsBody) {
+        if (isNhl) {
+          auditPropsPanel.classList.remove("hidden");
+          const pRec = data.props_record || { wins: 0, losses: 0, total: 0, win_rate: 0 };
+          if (auditPropsRec) {
+            auditPropsRec.textContent = pRec.total > 0
+              ? `${pRec.wins}W-${pRec.losses}L (${pRec.win_rate}%)`
+              : "SIN PROPS CERRADOS AÚN";
+          }
+          const pDays = data.props_audit_days || [];
+          auditPropsBody.innerHTML = pDays.length
+            ? pDays.map(d => `
+                <div class="rounded-xl lmp-card p-3 space-y-2">
+                  <div class="mono text-[11px] font-black text-neon uppercase">${d.label || d.date_key}</div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    ${(d.top3 || []).map(p => `
+                      <div class="rounded-xl lmp-subcard p-2.5 flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2 min-w-0">
+                            ${buildPlayerStylizedAvatar({ player: p.player, team: p.team, headshot: p.headshot, player_id: p.player_id })}
+                            <div class="min-w-0">
+                              <div class="text-xs font-black text-main truncate">${p.player}</div>
+                              <div class="mono text-[10px] font-bold text-neon-bright">${p.label} @${Number(p.odds).toFixed(2)}</div>
+                            </div>
+                          </div>
+                          <span class="mono text-[10px] font-extrabold ${p.audit_status === 'WIN' ? 'text-emerald-500' : p.audit_status === 'LOSS' ? 'text-rose-500' : 'text-amber-600'}">${p.audit_status}</span>
+                        </div>
+                        <div class="pt-1 border-t border-theme/60">${renderLockSealBadge(p, true)}</div>
+                      </div>`).join("")}
+                  </div>
+                </div>`).join("")
+            : `<div class="text-xs text-sub text-center py-3">Aún no hay jornadas de props auditadas en Supabase.</div>`;
+        } else {
+          auditPropsPanel.classList.add("hidden");
+        }
+      }
     }
 
     function detectTeamAbbrFromText(text, teamsList) {
