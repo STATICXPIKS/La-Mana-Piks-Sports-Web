@@ -479,12 +479,12 @@
           </div>
         </div>
 
-        <!-- TABLA PROPS TOP 3 DIARIO (INDEPENDIENTE: SOLO OVER > 65% Y CUOTA > 1.47) -->
+        <!-- TABLA PROPS TOP 3 DIARIO (INDEPENDIENTE: SOLO OVER >= 61%, CUOTA >= 1.45, EV >= +2.5%) -->
         <div id="props-top3-panel" class="hidden lmp-panel rounded-2xl overflow-hidden border border-neon">
           <button onclick="toggleParlayDrawer('drawer-props-top3')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
             <div class="flex items-center gap-2.5">
               <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-on-accent uppercase tracking-wider">PROPS TOP 3</span>
-              <h2 class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">JUGADORES CLAVE · SOLO OVER (&gt; 65% · CUOTA &gt; 1.47)</h2>
+              <h2 class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">JUGADORES CLAVE · SOLO OVER (≥ 61% · @≥ 1.45 · EV ≥ +2.5%)</h2>
             </div>
             <div class="flex items-center gap-3">
               <span id="props-top3-record-mini" class="mono text-[11px] font-extrabold text-neon-bright"></span>
@@ -682,7 +682,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: REPORTE COMPLETO + ELITE BET / VALUE BET ==================== -->
+  <!-- ==================== MODAL 2: REPORTE COMPLETO + ELITE BET / VALUE BET + PROPS ==================== -->
   <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/75 backdrop-blur-md p-3 sm:p-6">
     <div class="mx-auto max-w-4xl rounded-3xl lmp-panel border border-neon overflow-hidden">
       <div class="flex items-center justify-between border-b border-theme px-6 py-4 lmp-subcard">
@@ -726,6 +726,14 @@
             <span id="rep-extra-notes" class="mono text-[11px] text-sub"></span>
           </div>
           <div id="rep-exact-scores" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="rep-props-section" class="hidden rounded-2xl lmp-subcard p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="mono text-xs font-extrabold text-neon uppercase">PROPS DE JUGADORES SUGERIDOS (3 POR EQUIPO · PROB ≥ 55% · @≥ 1.43)</span>
+            <span class="mono text-[10px] text-sub">SOG · PTS · G · SOLO OVER</span>
+          </div>
+          <div id="rep-props-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </div>
     </div>
@@ -1509,7 +1517,7 @@
 
       if (!top3.length) {
         listEl.className = "";
-        listEl.innerHTML = `<div class="rounded-xl lmp-card px-4 py-3 text-xs text-sub text-center">Ningún prop NHL supera hoy el filtro estricto (&gt; 65% y cuota &gt; 1.47) o el motor aún está sincronizando.</div>`;
+        listEl.innerHTML = `<div class="rounded-xl lmp-card px-4 py-3 text-xs text-sub text-center">Ningún prop NHL supera hoy el filtro élite (≥ 61%, cuota ≥ 1.45 y EV ≥ +2.5%) o el motor aún está sincronizando.</div>`;
         return;
       }
       listEl.className = "grid grid-cols-1 md:grid-cols-3 gap-3";
@@ -1536,8 +1544,8 @@
             </div>
             <div class="text-right shrink-0">
               <div class="mono text-sm font-black text-neon-bright">${p.prob}%</div>
-              <div class="mono text-[10px] text-sub">Proy: ${p.proj}</div>
-              <div class="mono text-[9.5px] text-muted">L10: ${p.l10_hit_rate}%</div>
+              <div class="mono text-[10px] font-extrabold text-emerald-600">EV: ${(p.ev_pct || 0) >= 0 ? '+' : ''}${p.ev_pct || 0}%</div>
+              <div class="mono text-[9.5px] text-muted">Proy: ${p.proj}</div>
             </div>
           </div>`;
       }).join("");
@@ -1987,6 +1995,44 @@
       document.getElementById("rep-exact-scores").innerHTML = (sim.top_scores || []).map(sc =>
         `<span class="mono rounded-lg border border-neon lmp-card px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-sub">(${sc.pct}%)</span></span>`
       ).join("");
+
+      const propsSec = document.getElementById("rep-props-section");
+      const propsGrid = document.getElementById("rep-props-grid");
+      if (propsSec && propsGrid) {
+        if (isNhl && sportData.nhl?.props_by_game) {
+          const schedGame = (sportData.nhl.games || []).find(g => g.home_team === home && g.away_team === away);
+          const gameProps = schedGame ? sportData.nhl.props_by_game[String(schedGame.game_id)] : null;
+          if (gameProps && ((gameProps.home_props || []).length || (gameProps.away_props || []).length)) {
+            propsSec.classList.remove("hidden");
+            const renderTeamCol = (title, list) => `
+              <div class="space-y-2">
+                <div class="mono text-[11px] font-black text-main uppercase border-b border-theme pb-1">${title}</div>
+                ${(list || []).map(p => `
+                  <div class="lmp-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      ${buildPlayerStylizedAvatar({ player: p.player, team: p.team, headshot: p.headshot, player_id: p.player_id })}
+                      <div class="min-w-0">
+                        <div class="text-xs font-black text-main truncate">${p.player} <span class="mono text-[10px] text-sub">(${p.pos || "SK"})</span></div>
+                        <div class="mono text-[10.5px] font-extrabold text-neon-bright">${p.label} <span class="text-sub">@${Number(p.odds).toFixed(2)}</span></div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="mono text-xs font-black text-neon-bright">${p.prob}%</div>
+                      <div class="mono text-[9.5px] ${(p.ev_pct || 0) >= 2.5 ? 'text-emerald-600 font-extrabold' : 'text-sub'}">EV: ${(p.ev_pct || 0) >= 0 ? '+' : ''}${p.ev_pct || 0}%</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>`;
+            propsGrid.innerHTML =
+              renderTeamCol(`${home} · LOCAL (TOP 3)`, gameProps.home_props) +
+              renderTeamCol(`${away} · VISITA (TOP 3)`, gameProps.away_props);
+          } else {
+            propsSec.classList.add("hidden");
+          }
+        } else {
+          propsSec.classList.add("hidden");
+        }
+      }
     }
 
     function toggleAuditBlock(idx) {
