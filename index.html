@@ -720,7 +720,7 @@
       <div class="flex items-center justify-between border-b border-theme px-6 py-4 lmp-subcard">
         <div>
           <h2 id="prop-rep-title" class="text-base sm:text-lg font-black text-main">Player Props</h2>
-          <p class="mono text-[10px] font-extrabold text-neon uppercase mt-0.5">SOG · PTS · G · SOLO OVER · REGRESIÓN A LA MEDIA + MATCHUP</p>
+          <p id="prop-rep-subtitle" class="mono text-[10px] font-extrabold text-neon uppercase mt-0.5">SOG · PTS · G · SOLO OVER · REGRESIÓN A LA MEDIA + MATCHUP</p>
         </div>
         <button onclick="closePropsReportModal()" class="lmp-pill-idle rounded-lg px-3 py-1.5 text-xs font-extrabold">✕ CERRAR</button>
       </div>
@@ -1431,7 +1431,7 @@
              </div>`
           : "";
 
-        const propsBtnHtml = isNhl
+        const propsBtnHtml = (isNhl || isNba)
           ? `<button onclick="triggerPropsAnalysis('${g.game_id}', '${g.away_team}', '${g.home_team}')" class="w-full rounded-xl border border-neon/45 bg-neon-soft hover:brightness-95 py-2.5 text-[11px] font-extrabold tracking-widest text-neon-bright uppercase transition">ANALIZAR PROPS ›</button>`
           : "";
 
@@ -1482,7 +1482,9 @@
     }
 
     function triggerPropsAnalysis(gameId, away, home) {
-      const data = sportData.nhl;
+      const sport = activeSport;
+      const isNba = sport === "nba";
+      const data = sportData[sport];
       const teams = data?.teams || [];
       const hObj = teams.find(t => t.abbr === home) || { name: home };
       const aObj = teams.find(t => t.abbr === away) || { name: away };
@@ -1490,6 +1492,7 @@
 
       currentAnimMode = "props";
       currentPropsModalContext = {
+        sport,
         gameId: String(gameId),
         home,
         away,
@@ -1508,12 +1511,20 @@
       logs.innerHTML = "";
       modal.classList.remove("hidden");
 
-      const [hC1, hC2] = TEAM_COLORS[home] || ["#059669", "#0f172a"];
+      const [hC1, hC2] = TEAM_COLORS[home] || [isNba ? "#ea580c" : "#059669", "#0f172a"];
       const [aC1, aC2] = TEAM_COLORS[away] || ["#0284c7", "#0f172a"];
       const hStar = (currentPropsModalContext.homeProps && currentPropsModalContext.homeProps[0]) || { player: hObj.name, team: home, pos: "LOCAL" };
       const aStar = (currentPropsModalContext.awayProps && currentPropsModalContext.awayProps[0]) || { player: aObj.name, team: away, pos: "VISITA" };
 
-      document.getElementById("anim-header-label").textContent = "ESCANEANDO JUGADORES CLAVE · FROST-IA PROPS";
+      document.getElementById("anim-header-label").textContent = isNba
+        ? "ESCANEANDO JUGADORES CLAVE · DUNK-IA PROPS"
+        : "ESCANEANDO JUGADORES CLAVE · FROST-IA PROPS";
+
+      const vsRing = isNba
+        ? "border-orange-400 shadow-[0_0_20px_rgba(234,88,12,0.75)]"
+        : "border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.75)]";
+      const vsText = isNba ? "text-orange-300" : "text-emerald-300";
+
       arena.innerHTML = `
         <div class="w-1/2 h-full relative flex flex-col items-center justify-center p-4 text-white overflow-hidden" style="background: linear-gradient(135deg, ${hC1} 0%, ${hC2} 100%);">
           <img src="${getLogo(home)}" class="absolute -left-6 -bottom-6 h-36 w-36 object-contain opacity-20 select-none pointer-events-none">
@@ -1523,8 +1534,8 @@
             <span class="mono rounded-full bg-black/35 border border-white/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">${home} · ${hStar.pos || "LOCAL"}</span>
           </div>
         </div>
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.75)] flex items-center justify-center">
-          <span class="mono text-xs font-black italic text-emerald-300">VS</span>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-slate-950 border-2 ${vsRing} flex items-center justify-center">
+          <span class="mono text-xs font-black italic ${vsText}">VS</span>
         </div>
         <div class="w-1/2 h-full relative flex flex-col items-center justify-center p-4 text-white overflow-hidden border-l border-white/25" style="background: linear-gradient(225deg, ${aC1} 0%, ${aC2} 100%);">
           <img src="${getLogo(away)}" class="absolute -right-6 -bottom-6 h-36 w-36 object-contain opacity-20 select-none pointer-events-none">
@@ -1535,13 +1546,21 @@
           </div>
         </div>`;
 
-      const steps = [
-        `▸ Escaneando líderes de Tiros a Puerta (SOG), Puntos (PTS) y Goles (G) de ${home} y ${away}`,
-        `▸ Ponderando 60% Temporada + 40% Últimos 10 Juegos (L10 Hit Rate)`,
-        `▸ Aplicando filtro de regresión a la media (detectando rachas L3 infladas)`,
-        `▸ Ajustando por defensa rival (xGA/GP, SA/GP), portero rival (SV%) y Back-to-Back`,
-        `▸ Calculando probabilidades Poisson exactas y Valor Esperado (+EV)...`,
-      ];
+      const steps = isNba
+        ? [
+            `▸ Escaneando líderes de Puntos (PTS), Rebotes (REB), Asistencias (AST) y P+A+R (PRA) de ${home} y ${away}`,
+            `▸ Ponderando 60% Temporada + 40% Últimos 10 Juegos (L10 Hit Rate)`,
+            `▸ Aplicando filtro de regresión a la media (detectando rachas L3 infladas)`,
+            `▸ Ajustando por Pace esperado, defensa rival (DRtg) y fatiga Back-to-Back`,
+            `▸ Calculando probabilidades Normales exactas vs. líneas de casino (+EV)...`,
+          ]
+        : [
+            `▸ Escaneando líderes de Tiros a Puerta (SOG), Puntos (PTS) y Goles (G) de ${home} y ${away}`,
+            `▸ Ponderando 60% Temporada + 40% Últimos 10 Juegos (L10 Hit Rate)`,
+            `▸ Aplicando filtro de regresión a la media (detectando rachas L3 infladas)`,
+            `▸ Ajustando por defensa rival (xGA/GP, SA/GP), portero rival (SV%) y Back-to-Back`,
+            `▸ Calculando probabilidades Poisson exactas y Valor Esperado (+EV)...`,
+          ];
 
       let i = 0;
       clearInterval(animTimer);
@@ -1559,9 +1578,16 @@
 
     function renderPropsReportModal() {
       if (!currentPropsModalContext) return;
-      const { home, away, hObj, aObj, activeSide, homeProps, awayProps } = currentPropsModalContext;
+      const { sport, home, away, hObj, aObj, activeSide, homeProps, awayProps } = currentPropsModalContext;
+      const isNba = sport === "nba";
       document.getElementById("props-report-modal").classList.remove("hidden");
       document.getElementById("prop-rep-title").textContent = `Props: ${hObj.name} vs ${aObj.name}`;
+      const subEl = document.getElementById("prop-rep-subtitle");
+      if (subEl) {
+        subEl.textContent = isNba
+          ? "PTS · REB · AST · P+A+R · SOLO OVER · REGRESIÓN A LA MEDIA + MATCHUP"
+          : "SOG · PTS · G · SOLO OVER · REGRESIÓN A LA MEDIA + MATCHUP";
+      }
       document.getElementById("prop-btn-home-logo").src = getLogo(home);
       document.getElementById("prop-btn-away-logo").src = getLogo(away);
       document.getElementById("prop-btn-home-label").textContent = `${home} · LOCAL (${homeProps.length})`;
@@ -1599,15 +1625,17 @@
           player_id: p.player_id,
         });
 
+        const srcLabel = p.odds_source ? `<span class="mono rounded bg-neon-soft border border-neon px-1.5 py-0.5 text-[9.5px] font-extrabold text-neon">${p.odds_source}</span>` : "";
+
         return `
           <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="sm:w-5/12 flex items-center gap-3 min-w-0">
               ${avatarHtml}
               <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-black text-main truncate">${p.player} <span class="mono text-[10px] text-sub">(${p.pos || "SK"})</span></div>
+                <div class="text-xs sm:text-sm font-black text-main truncate">${p.player} <span class="mono text-[10px] text-sub">(${p.pos || (isNba ? "JUG" : "SK")})</span></div>
                 <div class="text-xs font-extrabold text-neon-bright">${p.label}</div>
                 <div class="mono text-[10.5px] text-sub mt-0.5">Cuota justa: <strong class="text-main">${fairOdds}</strong> · Mercado: <strong class="text-neon-bright">@${mktOdds}</strong> · Proy: ${p.proj}</div>
-                <div class="mt-1">${renderLockSealBadge(p, true)}</div>
+                <div class="mt-1 flex flex-wrap items-center gap-1.5">${renderLockSealBadge(p, true)}${srcLabel}</div>
               </div>
             </div>
             <div class="sm:w-4/12 flex items-center gap-3">
