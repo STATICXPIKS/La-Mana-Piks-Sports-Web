@@ -479,23 +479,6 @@
           </div>
         </div>
 
-        <!-- TABLA PROPS TOP 3 DIARIO (INDEPENDIENTE: SOLO OVER >= 61%, CUOTA >= 1.45, EV >= +2.5%, MÁX 1/EQUIPO) -->
-        <div id="props-top3-panel" class="hidden lmp-panel rounded-2xl overflow-hidden border border-neon">
-          <button onclick="toggleParlayDrawer('drawer-props-top3')" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
-            <div class="flex items-center gap-2.5">
-              <span class="rounded-full bg-neon-solid px-2.5 py-0.5 mono text-[10px] font-black text-on-accent uppercase tracking-wider">PROPS TOP 3</span>
-              <h2 id="props-top3-title" class="mono text-[11px] sm:text-xs font-black tracking-wider text-neon-bright uppercase">JUGADORES CLAVE · MÁX 1 POR EQUIPO (≥ 61% · @≥ 1.45 · EV ≥ +2.5%)</h2>
-            </div>
-            <div class="flex items-center gap-3">
-              <span id="props-top3-record-mini" class="mono text-[11px] font-extrabold text-neon-bright"></span>
-              <span id="drawer-props-top3-arrow" class="mono text-[11px] font-extrabold text-neon-bright">▴ OCULTAR</span>
-            </div>
-          </button>
-          <div id="drawer-props-top3-body" class="border-t border-theme px-4 sm:px-5 py-4 lmp-subcard">
-            <div id="props-top3-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-          </div>
-        </div>
-
         <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1"></div>
       </section>
 
@@ -612,19 +595,6 @@
         </div>
 
         <div id="audit-blocks-container" class="space-y-4"></div>
-        <div id="audit-props-panel" class="hidden rounded-2xl lmp-panel overflow-hidden border border-neon">
-          <button onclick="toggleParlayDrawer('drawer-audit-props')" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:opacity-90 transition">
-            <div class="flex items-center gap-2.5">
-              <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-on-accent uppercase">AUDITORÍA PROPS</span>
-              <span class="mono rounded-full lmp-subcard px-3 py-0.5 text-[10px] font-bold text-sub">TOP 3 DIARIO INDEPENDIENTE</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span id="audit-props-record-lbl" class="mono text-xs font-extrabold text-neon-bright"></span>
-              <span id="drawer-audit-props-arrow" class="mono text-[11px] font-extrabold text-neon-bright">▾ DESPLEGAR</span>
-            </div>
-          </button>
-          <div id="drawer-audit-props-body" class="hidden p-4 space-y-3 border-t border-theme lmp-subcard"></div>
-        </div>
 
         <div class="lmp-panel rounded-2xl p-5">
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
@@ -756,7 +726,6 @@
       </div>
 
       <div class="p-5 sm:p-6 space-y-5">
-        <!-- BOTONES PARA ALTERNAR ENTRE EQUIPO LOCAL Y VISITANTE -->
         <div class="grid grid-cols-2 gap-3">
           <button id="btn-props-home" onclick="switchPropsModalTeam('home')" class="rounded-2xl py-3 px-4 flex items-center justify-center gap-2.5 text-xs sm:text-sm font-black uppercase transition lmp-pill-active">
             <img id="prop-btn-home-logo" src="" class="h-6 w-6 object-contain">
@@ -1056,33 +1025,6 @@
       const winBoxClass = isNightMode ? "bg-emerald-950/55 border-emerald-400/35 text-emerald-300" : "bg-emerald-50 border-emerald-500/35 text-emerald-700";
       const lossBoxClass = isNightMode ? "bg-rose-950/55 border-rose-400/35 text-rose-300" : "bg-rose-50 border-rose-500/35 text-rose-700";
 
-      const propsRec = (c.id === "nhl" && sportData.nhl?.props_record) ? sportData.nhl.props_record : null;
-      const propsBadgeHtml = propsRec
-        ? `<div class="relative z-10 mb-5">
-             <div class="mono text-[10px] font-extrabold ${effClass} uppercase tracking-wider text-center mb-2">
-               PROPS JUGADORES (INDEPENDIENTE)
-             </div>
-             <div class="lmp-subcard rounded-2xl p-2 grid grid-cols-4 gap-2 text-center">
-               <div class="lmp-card rounded-xl p-2">
-                 <div class="mono text-[9px] font-bold text-sub">EFECT.</div>
-                 <div class="mono text-sm sm:text-base font-black ${effClass} mt-0.5">${propsRec.total > 0 ? propsRec.win_rate + '%' : '--'}</div>
-               </div>
-               <div class="lmp-card rounded-xl p-2">
-                 <div class="mono text-[9px] font-bold text-sub">PROPS</div>
-                 <div class="mono text-sm sm:text-base font-black text-main mt-0.5">${propsRec.total}</div>
-               </div>
-               <div class="rounded-xl border ${winBoxClass} p-2">
-                 <div class="mono text-[9px] font-extrabold">WIN ✅</div>
-                 <div class="mono text-sm sm:text-base font-black mt-0.5">${propsRec.wins}</div>
-               </div>
-               <div class="rounded-xl border ${lossBoxClass} p-2">
-                 <div class="mono text-[9px] font-extrabold">LOSS ❌</div>
-                 <div class="mono text-sm sm:text-base font-black mt-0.5">${propsRec.losses}</div>
-               </div>
-             </div>
-           </div>`
-        : "";
-
       touchZone.innerHTML = `
         <div class="lmp-card relative overflow-hidden rounded-3xl border-2 ${borderClass} p-7 sm:p-9 transition-all duration-300">
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -1119,7 +1061,6 @@
               </div>
             </div>
           </div>
-          ${propsBadgeHtml}
           <button ${c.active ? `onclick="enterSport('${c.id}')"` : 'disabled'} class="relative z-10 w-full rounded-full ${c.btnStyle} py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition">
             ${c.cta}
           </button>
@@ -1320,7 +1261,6 @@
       renderDayFilters();
       renderParlayDrawers();
       renderRankingAndCards();
-      renderPropsTop3();
       populateSimulator();
       renderAuditView();
       renderNewsAndInjuries();
@@ -1410,7 +1350,6 @@
       renderDayFilters();
       renderParlayDrawers();
       renderRankingAndCards();
-      renderPropsTop3();
     }
 
     function buildRankingRowHtml(g, isEliteRow = false) {
@@ -1542,83 +1481,6 @@
       }).join("");
     }
 
-    function renderPropsTop3() {
-      const panel = document.getElementById("props-top3-panel");
-      const listEl = document.getElementById("props-top3-list");
-      const recMini = document.getElementById("props-top3-record-mini");
-      const titleEl = document.getElementById("props-top3-title");
-      if (!panel || !listEl) return;
-
-      const data = sportData[activeSport];
-      const rec = data?.props_record || { wins: 0, losses: 0, total: 0, win_rate: 0 };
-
-      if (activeSport !== "nhl") {
-        panel.classList.add("hidden");
-        return;
-      }
-
-      panel.classList.remove("hidden");
-
-      // Resolver lista según el filtro de día seleccionado (HOY / MAÑANA)
-      let top3 = data?.props_top3 || [];
-      let dateTag = "HOY";
-      if (selectedFilter !== "ALL" && data?.props_top3_by_date) {
-        const matchGame = (data.games || []).find(g => formatDayCompact(g.kickoff) === selectedFilter);
-        if (matchGame && data.props_top3_by_date[String(matchGame.date_str)]) {
-          top3 = data.props_top3_by_date[String(matchGame.date_str)];
-          dateTag = selectedFilter;
-        }
-      }
-      if (titleEl) {
-        titleEl.textContent = `JUGADORES CLAVE (${dateTag}) · MÁX 1 POR EQUIPO (≥ 61% · @≥ 1.45 · EV ≥ +2.5%)`;
-      }
-      if (recMini) {
-        recMini.textContent = rec.total > 0
-          ? `Récord Props: ${rec.wins}W-${rec.losses}L (${rec.win_rate}%)`
-          : `Top 3 · ${dateTag}`;
-      }
-
-      if (!top3.length) {
-        listEl.className = "";
-        listEl.innerHTML = `<div class="rounded-xl lmp-card px-4 py-3 text-xs text-sub text-center">Ningún prop NHL supera para ${dateTag} el filtro élite (≥ 61%, cuota ≥ 1.45 y EV ≥ +2.5%) o el motor aún está sincronizando.</div>`;
-        return;
-      }
-      listEl.className = "grid grid-cols-1 md:grid-cols-3 gap-3";
-
-      listEl.innerHTML = top3.map((p) => {
-        const avatarHtml = buildPlayerStylizedAvatar({
-          player: p.player,
-          team: p.team,
-          headshot: p.headshot,
-          player_id: p.player_id,
-        });
-        return `
-          <div class="lmp-card rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 border border-neon/40">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                ${avatarHtml}
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[9.5px] font-black text-neon">${p.team}</span>
-                    <span class="text-[10px] font-semibold text-sub truncate">${p.matchup}</span>
-                  </div>
-                  <div class="text-xs font-black text-main truncate mt-0.5">${p.player} <span class="mono text-[10px] font-bold text-sub">(${p.pos || "SK"})</span></div>
-                  <div class="mono text-[11px] font-extrabold text-neon-bright mt-0.5">${p.label} <span class="text-sub">@${Number(p.odds).toFixed(2)}</span></div>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <div class="mono text-sm font-black text-neon-bright">${p.prob}%</div>
-                <div class="mono text-[10px] font-extrabold text-emerald-600">EV: ${(p.ev_pct || 0) >= 0 ? '+' : ''}${p.ev_pct || 0}%</div>
-                <div class="mono text-[9.5px] text-muted">Proy: ${p.proj}</div>
-              </div>
-            </div>
-            <div class="pt-1.5 border-t border-theme/60">
-              ${renderLockSealBadge(p, true)}
-            </div>
-          </div>`;
-      }).join("");
-    }
-
     function triggerPropsAnalysis(gameId, away, home) {
       const data = sportData.nhl;
       const teams = data?.teams || [];
@@ -1646,25 +1508,31 @@
       logs.innerHTML = "";
       modal.classList.remove("hidden");
 
-      document.getElementById("anim-header-label").textContent = "ANALIZANDO PROPS EN TIEMPO REAL · PISTA FROST-IA";
+      const [hC1, hC2] = TEAM_COLORS[home] || ["#059669", "#0f172a"];
+      const [aC1, aC2] = TEAM_COLORS[away] || ["#0284c7", "#0f172a"];
+      const hStar = (currentPropsModalContext.homeProps && currentPropsModalContext.homeProps[0]) || { player: hObj.name, team: home, pos: "LOCAL" };
+      const aStar = (currentPropsModalContext.awayProps && currentPropsModalContext.awayProps[0]) || { player: aObj.name, team: away, pos: "VISITA" };
+
+      document.getElementById("anim-header-label").textContent = "ESCANEANDO JUGADORES CLAVE · FROST-IA PROPS";
       arena.innerHTML = `
-        <div class="w-20 h-full bg-emerald-600/20 border-r border-emerald-400/40 flex flex-col items-center justify-center gap-1.5 z-10 p-2">
-          <img src="${getLogo(home)}" class="h-11 w-11 object-contain drop-shadow">
-          <span class="mono text-[10px] font-black text-emerald-300">${home}</span>
-        </div>
-        <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-rose-500/50"></div>
-          <div class="absolute right-6 top-1/2 -translate-y-1/2 h-24 w-12 rounded-l-xl border-2 border-r-0 border-white/75 bg-white/10 flex flex-col justify-between p-1">
-            <div class="h-full w-full border border-dashed border-white/30 rounded-l-lg"></div>
-          </div>
-          <div id="anim-puck" class="relative z-20 transition-all duration-500 ease-out flex items-center" style="transform: translateX(-90px);">
-            <div class="h-1.5 w-14 rounded-full bg-gradient-to-r from-transparent to-emerald-400/80 -mr-2"></div>
-            <div class="h-6 w-6 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_20px_#10b981]"></div>
+        <div class="w-1/2 h-full relative flex flex-col items-center justify-center p-4 text-white overflow-hidden" style="background: linear-gradient(135deg, ${hC1} 0%, ${hC2} 100%);">
+          <img src="${getLogo(home)}" class="absolute -left-6 -bottom-6 h-36 w-36 object-contain opacity-20 select-none pointer-events-none">
+          <div class="relative z-10 flex flex-col items-center gap-1.5">
+            ${buildPlayerStylizedAvatar({ player: hStar.player, team: home, headshot: hStar.headshot, player_id: hStar.player_id })}
+            <span class="text-xs sm:text-sm font-black tracking-wide drop-shadow text-center">${hStar.player}</span>
+            <span class="mono rounded-full bg-black/35 border border-white/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">${home} · ${hStar.pos || "LOCAL"}</span>
           </div>
         </div>
-        <div class="w-20 h-full bg-teal-600/20 border-l border-emerald-400/40 flex flex-col items-center justify-center gap-1.5 z-10 p-2">
-          <img src="${getLogo(away)}" class="h-11 w-11 object-contain drop-shadow">
-          <span class="mono text-[10px] font-black text-emerald-300">${away}</span>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.75)] flex items-center justify-center">
+          <span class="mono text-xs font-black italic text-emerald-300">VS</span>
+        </div>
+        <div class="w-1/2 h-full relative flex flex-col items-center justify-center p-4 text-white overflow-hidden border-l border-white/25" style="background: linear-gradient(225deg, ${aC1} 0%, ${aC2} 100%);">
+          <img src="${getLogo(away)}" class="absolute -right-6 -bottom-6 h-36 w-36 object-contain opacity-20 select-none pointer-events-none">
+          <div class="relative z-10 flex flex-col items-center gap-1.5">
+            ${buildPlayerStylizedAvatar({ player: aStar.player, team: away, headshot: aStar.headshot, player_id: aStar.player_id })}
+            <span class="text-xs sm:text-sm font-black tracking-wide drop-shadow text-center">${aStar.player}</span>
+            <span class="mono rounded-full bg-black/35 border border-white/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">${away} · ${aStar.pos || "VISITA"}</span>
+          </div>
         </div>`;
 
       const steps = [
@@ -1675,15 +1543,12 @@
         `▸ Calculando probabilidades Poisson exactas y Valor Esperado (+EV)...`,
       ];
 
-      const positions = [-55, 45, -80, 85, 0];
       let i = 0;
       clearInterval(animTimer);
       animTimer = setInterval(() => {
-        const objEl = document.getElementById("anim-puck");
         if (i < steps.length) {
           logs.innerHTML += `<div>${steps[i]}</div>`;
           bar.style.width = `${Math.min(100, (i + 1) * (100 / steps.length))}%`;
-          if (objEl) objEl.style.transform = `translateX(${positions[i % positions.length]}px)`;
           i++;
         } else {
           clearInterval(animTimer);
@@ -2362,45 +2227,6 @@
           <td class="py-2.5 px-3 text-neon-bright">${Math.round(l.w_ml * 100)}%</td>
           <td class="py-2.5 px-3 font-bold text-main">${l.spread_mae}</td>
         </tr>`).join("");
-      const auditPropsPanel = document.getElementById("audit-props-panel");
-      const auditPropsBody = document.getElementById("drawer-audit-props-body");
-      const auditPropsRec = document.getElementById("audit-props-record-lbl");
-      if (auditPropsPanel && auditPropsBody) {
-        if (isNhl) {
-          auditPropsPanel.classList.remove("hidden");
-          const pRec = data.props_record || { wins: 0, losses: 0, total: 0, win_rate: 0 };
-          if (auditPropsRec) {
-            auditPropsRec.textContent = pRec.total > 0
-              ? `${pRec.wins}W-${pRec.losses}L (${pRec.win_rate}%)`
-              : "SIN PROPS CERRADOS AÚN";
-          }
-          const pDays = data.props_audit_days || [];
-          auditPropsBody.innerHTML = pDays.length
-            ? pDays.map(d => `
-                <div class="rounded-xl lmp-card p-3 space-y-2">
-                  <div class="mono text-[11px] font-black text-neon uppercase">${d.label || d.date_key}</div>
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    ${(d.top3 || []).map(p => `
-                      <div class="rounded-xl lmp-subcard p-2.5 flex flex-col justify-between gap-2">
-                        <div class="flex items-center justify-between gap-2">
-                          <div class="flex items-center gap-2 min-w-0">
-                            ${buildPlayerStylizedAvatar({ player: p.player, team: p.team, headshot: p.headshot, player_id: p.player_id })}
-                            <div class="min-w-0">
-                              <div class="text-xs font-black text-main truncate">${p.player}</div>
-                              <div class="mono text-[10px] font-bold text-neon-bright">${p.label} @${Number(p.odds).toFixed(2)}</div>
-                            </div>
-                          </div>
-                          <span class="mono text-[10px] font-extrabold ${p.audit_status === 'WIN' ? 'text-emerald-500' : p.audit_status === 'LOSS' ? 'text-rose-500' : 'text-amber-600'}">${p.audit_status}</span>
-                        </div>
-                        <div class="pt-1 border-t border-theme/60">${renderLockSealBadge(p, true)}</div>
-                      </div>`).join("")}
-                  </div>
-                </div>`).join("")
-            : `<div class="text-xs text-sub text-center py-3">Aún no hay jornadas de props auditadas en Supabase.</div>`;
-        } else {
-          auditPropsPanel.classList.add("hidden");
-        }
-      }
     }
 
     function detectTeamAbbrFromText(text, teamsList) {
